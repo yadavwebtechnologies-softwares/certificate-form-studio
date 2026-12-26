@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Certificate Form Studio</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="pin-screen" class="pin-screen">
+    <div class="pin-card">
+      <div class="brand-mark">CF</div>
+      <p class="eyebrow">PRIVATE WORKSPACE</p>
+      <h1>Certificate Form Studio</h1>
+      <p class="muted">Enter your access PIN to continue.</p>
+      <form id="pin-form" class="pin-form">
+        <label for="pin-input">Access PIN</label>
+        <input id="pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter PIN" required>
+        <button class="btn btn-primary btn-block" type="submit">Unlock workspace</button>
+        <p id="pin-error" class="error-text" role="alert"></p>
+      </form>
+      <p class="security-note">Basic client-side access gate only. Do not use it to protect confidential information on a public GitHub Pages site.</p>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark small">CF</div>
+        <div>
+          <div class="brand-name">Certificate Form Studio</div>
+          <div class="brand-subtitle">Template-based form filling</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="privacy-pill"><span class="privacy-dot"></span> Browser-only processing</span>
+        <button id="lock-btn" class="btn btn-quiet" type="button">Lock</button>
+      </div>
+    </header>
+
+    <main id="dashboard" class="dashboard content-wrap">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">FORM LIBRARY</p>
+          <h1>Select an application</h1>
+          <p class="muted">Choose a certificate to load its original page images and matching input fields.</p>
+        </div>
+        <div class="library-count"><strong id="certificate-count">4</strong><span>certificates available</span></div>
+      </section>
+      <section id="certificate-grid" class="certificate-grid" aria-label="Certificate templates"></section>
+      <div class="notice-card">
+        <div class="notice-icon">i</div>
+        <div>
+          <strong>Original templates stay unchanged</strong>
+          <p>Applicant details are drawn as separate overlays in the browser. Export creates PNG copies; the source images in the repository are never edited.</p>
+        </div>
+      </div>
+    </main>
+
+    <main id="workspace" class="workspace content-wrap hidden">
+      <div class="workspace-heading">
+        <div>
+          <button id="back-to-library" class="back-link" type="button">← All certificates</button>
+          <p class="eyebrow" id="workspace-code">CERTIFICATE WORKSPACE</p>
+          <h1 id="workspace-title">Certificate</h1>
+          <p id="workspace-description" class="muted"></p>
+        </div>
+        <div class="workspace-actions">
+          <label class="case-switch" for="case-mode">
+            <span>Text case</span>
+            <select id="case-mode">
+              <option value="upper" selected>UPPERCASE</option>
+              <option value="asTyped">Uppercase + Lowercase</option>
+            </select>
+          </label>
+          <button id="layout-toggle" class="btn btn-outline" type="button">Adjust placement</button>
+        </div>
+      </div>
+
+      <div id="layout-toolbar" class="layout-toolbar hidden">
+        <div>
+          <strong>Placement adjustment mode</strong>
+          <p>Canvas par field/checkbox marker ko drag karke position adjust karo. Exact values ke liye selected field ke X/Y/W/H controls use karo.</p>
+        </div>
+        <div class="layout-actions">
+          <button id="save-layout" class="btn btn-primary" type="button">Save layout</button>
+          <button id="download-config" class="btn btn-outline" type="button">Download fields.json</button>
+          <button id="reset-layout" class="btn btn-quiet" type="button">Reset positions</button>
+        </div>
+        <div id="selected-position-controls" class="position-controls hidden"></div>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="input-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">APPLICANT INFORMATION</p>
+              <h2>Enter details</h2>
+            </div>
+            <span class="optional-tag">All fields optional</span>
+          </div>
+          <p class="panel-intro">Fill only the information you have. Blank fields remain blank in the preview.</p>
+          <div id="fields-form" class="fields-form"></div>
+          <div class="input-footer">
+            <button id="clear-form" class="btn btn-quiet" type="button">Clear entered details</button>
+            <p>Details are not uploaded to a server or saved automatically.</p>
+          </div>
+        </section>
+
+        <section class="preview-panel panel">
+          <div class="panel-heading preview-heading">
+            <div>
+              <p class="eyebrow">LIVE PREVIEW</p>
+              <h2>Original form + overlays</h2>
+            </div>
+            <span class="preview-live"><span></span> Live</span>
+          </div>
+          <div class="page-toolbar">
+            <div id="page-tabs" class="page-tabs"></div>
+            <div class="export-actions">
+              <button id="export-current" class="btn btn-outline" type="button">Export this page PNG</button>
+              <button id="export-all" class="btn btn-primary" type="button">Export all PNGs</button>
+            </div>
+          </div>
+          <div class="preview-caption"><span id="preview-page-label">Page 1</span><span id="preview-dimensions"></span></div>
+          <div class="canvas-wrap">
+            <canvas id="preview-canvas" aria-label="Selected application form page preview"></canvas>
+            <div id="other-pages" class="other-pages" aria-label="Other application pages"></div>
+          </div>
+          <div class="preview-footnote">PNG export keeps the original page image and places entered values on top. Signatures must be drawn or uploaded by the applicant.</div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">Certificate Form Studio <span>•</span> Static GitHub Pages build <span>•</span> No applicant data backend</footer>
+  </div>
+
+  <div id="signature-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="signature-modal-title">
+    <div class="modal-card">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">REAL APPLICANT SIGNATURE</p>
+          <h2 id="signature-modal-title">Add signature</h2>
+        </div>
+        <button id="close-signature" class="icon-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="muted small-text">Applicant ko apni actual signature mouse, touch ya stylus se draw karne dein, ya existing signature image upload karein.</p>
+      <canvas id="signature-pad" width="900" height="240"></canvas>
+      <div class="modal-actions">
+        <label class="btn btn-outline upload-label">Upload signature image<input id="signature-upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button id="clear-signature" class="btn btn-quiet" type="button">Clear</button>
+        <button id="save-signature" class="btn btn-primary" type="button">Use this signature</button>
+      </div>
+      <p id="signature-message" class="muted tiny-text">Only the signature image is kept temporarily in this browser tab.</p>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
