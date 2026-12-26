@@ -1,0 +1,243 @@
+{
+  "certificateId": "caste-certificate",
+  "title": "Caste Certificate",
+  "pageCount": 2,
+  "coordinateSystem": "normalized-0-to-1",
+  "notes": "Initial field rectangles are approximate and must be fine-tuned in Adjust placement mode against the exact original page images. All fields are optional. The original page images must never be modified.",
+  "fields": [
+    {
+      "id": "application_category",
+      "label": "Application For (SC / ST(H) / ST(P) / OBC / MOBC)",
+      "section": "Application Details",
+      "type": "choice",
+      "page": 1,
+      "options": ["SC", "ST(H)", "ST(P)", "OBC", "MOBC"],
+      "anchors": {
+        "SC": { "x": 0.346, "y": 0.315, "w": 0.030, "h": 0.020 },
+        "ST(H)": { "x": 0.382, "y": 0.315, "w": 0.050, "h": 0.020 },
+        "ST(P)": { "x": 0.438, "y": 0.315, "w": 0.050, "h": 0.020 },
+        "OBC": { "x": 0.496, "y": 0.315, "w": 0.044, "h": 0.020 },
+        "MOBC": { "x": 0.544, "y": 0.315, "w": 0.056, "h": 0.020 }
+      }
+    },
+    {
+      "id": "salutation",
+      "label": "Applicant salutation",
+      "section": "Applicant Details",
+      "type": "choice",
+      "page": 1,
+      "options": ["Mr", "Mrs", "Miss", "Others"],
+      "anchors": {
+        "Mr": { "x": 0.455, "y": 0.357, "w": 0.027, "h": 0.020 },
+        "Mrs": { "x": 0.486, "y": 0.357, "w": 0.036, "h": 0.020 },
+        "Miss": { "x": 0.528, "y": 0.357, "w": 0.038, "h": 0.020 },
+        "Others": { "x": 0.572, "y": 0.357, "w": 0.060, "h": 0.020 }
+      }
+    },
+    {
+      "id": "applicant_name",
+      "label": "Applicant's Name",
+      "section": "Applicant Details",
+      "type": "textarea",
+      "page": 1,
+      "rect": [0.450, 0.354, 0.430, 0.060]
+    },
+    {
+      "id": "mobile_number",
+      "label": "Applicant's Mobile Number",
+      "section": "Applicant Details",
+      "type": "number",
+      "page": 1,
+      "rect": [0.455, 0.413, 0.425, 0.022]
+    },
+    {
+      "id": "date_of_birth",
+      "label": "Date of Birth",
+      "section": "Applicant Details",
+      "type": "date",
+      "format": "dd/mm/yyyy",
+      "page": 1,
+      "rect": [0.455, 0.443, 0.425, 0.022]
+    },
+    {
+      "id": "caste_tribe_community",
+      "label": "Applicant's Caste / Tribe / Community",
+      "section": "Applicant Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.455, 0.497, 0.425, 0.025]
+    },
+    {
+      "id": "sub_category",
+      "label": "Sub-Category",
+      "section": "Applicant Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.455, 0.524, 0.425, 0.022]
+    },
+    {
+      "id": "father_name",
+      "label": "Father's Name",
+      "section": "Family Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.455, 0.557, 0.425, 0.022]
+    },
+    {
+      "id": "mother_name",
+      "label": "Mother's Name",
+      "section": "Family Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.455, 0.590, 0.425, 0.022]
+    },
+    {
+      "id": "epic_number",
+      "label": "EPIC Number",
+      "section": "Additional Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.455, 0.621, 0.425, 0.022]
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "section": "Additional Details",
+      "type": "email",
+      "page": 1,
+      "rect": [0.455, 0.652, 0.425, 0.022]
+    },
+    {
+      "id": "address_line_1",
+      "label": "Address Line 1",
+      "section": "Address",
+      "type": "textarea",
+      "page": 1,
+      "rect": [0.455, 0.716, 0.425, 0.025]
+    },
+    {
+      "id": "address_line_2",
+      "label": "Address Line 2",
+      "section": "Address",
+      "type": "textarea",
+      "page": 1,
+      "rect": [0.455, 0.756, 0.425, 0.025]
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "section": "Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.455, 0.793, 0.425, 0.022]
+    },
+    {
+      "id": "district",
+      "label": "District",
+      "section": "Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.455, 0.824, 0.425, 0.022]
+    },
+    {
+      "id": "subdivision",
+      "label": "Subdivision",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [0.455, 0.083, 0.420, 0.022]
+    },
+    {
+      "id": "circle_office",
+      "label": "Circle Office",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [0.455, 0.109, 0.420, 0.022]
+    },
+    {
+      "id": "mouza",
+      "label": "Mouza",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [0.455, 0.135, 0.420, 0.022]
+    },
+    {
+      "id": "village",
+      "label": "Village",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [0.455, 0.161, 0.420, 0.022]
+    },
+    {
+      "id": "police_station",
+      "label": "Police Station",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [0.455, 0.191, 0.420, 0.022]
+    },
+    {
+      "id": "post_office",
+      "label": "Post Office",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [0.455, 0.216, 0.420, 0.022]
+    },
+    {
+      "id": "pin_code",
+      "label": "PIN Code",
+      "section": "Locality Details",
+      "type": "number",
+      "page": 2,
+      "rect": [0.455, 0.243, 0.420, 0.022]
+    },
+    {
+      "id": "declaration",
+      "label": "Declaration confirmed",
+      "section": "Declaration",
+      "type": "checkbox",
+      "page": 2,
+      "anchors": {
+        "checked": { "x": 0.095, "y": 0.618, "w": 0.025, "h": 0.022 }
+      }
+    },
+    {
+      "id": "application_date",
+      "label": "Date",
+      "section": "Date and Signature",
+      "type": "date",
+      "format": "dd/mm/yyyy",
+      "page": 2,
+      "rect": [0.155, 0.771, 0.230, 0.022]
+    },
+    {
+      "id": "place",
+      "label": "Place",
+      "section": "Date and Signature",
+      "type": "text",
+      "page": 2,
+      "rect": [0.155, 0.810, 0.230, 0.022]
+    },
+    {
+      "id": "applicant_signature_name",
+      "label": "Applicant name above signature label",
+      "section": "Date and Signature",
+      "type": "derived",
+      "derivedFrom": "applicant_name",
+      "page": 2,
+      "rect": [0.600, 0.752, 0.235, 0.022]
+    },
+    {
+      "id": "applicant_signature",
+      "label": "Applicant's actual signature",
+      "section": "Date and Signature",
+      "type": "signature",
+      "page": 2,
+      "rect": [0.590, 0.704, 0.250, 0.045]
+    }
+  ]
+}
