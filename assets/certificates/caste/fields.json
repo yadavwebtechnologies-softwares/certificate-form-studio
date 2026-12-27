@@ -97,9 +97,9 @@
       "type": "textarea",
       "page": 1,
       "rect": [
-        0.449205,
+        0.635,
         0.351562,
-        0.431928,
+        0.275,
         0.081055
       ],
       "baseline": 0.18,
@@ -107,7 +107,8 @@
       "minFontSize": 12,
       "maxFontSize": 28,
       "lineHeight": 2.9,
-      "textAlign": "left"
+      "textAlign": "left",
+      "notes": "Shifted horizontally so the applicant name begins after the printed Mr/Mrs/Miss/Others options and does not overlap the salutation text."
     },
     {
       "id": "mobile_number",
