@@ -1,14 +1,15 @@
 {
   "_notes": [
-    "Gorkha Certificate — single combined configuration compatible with the existing Certificate Form Studio loader.",
-    "Field page indexes are zero-based: 0 = page-1.jpg; 1 = page-2.jpg.",
-    "Both certificate backgrounds are 1447 × 2048 pixels.",
-    "The field rectangles are provisional starting positions because exact measured numeric coordinates were not supplied.",
-    "Page 1 and Page 2 fields are kept separate by their page index; no page-1 coordinates were copied to page 2."
+    "Gorkha Certificate configuration, adjusted against the user supplied live-preview screenshot.",
+    "Page 1 fields were shifted down by 0.05 normalized page height to correct the visible upward offset.",
+    "Applicant title choice marks were shifted left; applicant name entry was moved left and widened to follow the printed title choices.",
+    "Page index remains zero-based: 0 = page-1.jpg; 1 = page-2.jpg.",
+    "Page 2 coordinates were left unchanged because the screenshot only shows Page 1. Check Page 2 independently before production use.",
+    "Screenshot-based coordinate correction is a first pass; final confirmation must be done in the live preview."
   ],
   "id": "gorkha",
   "name": "Gorkha Certificate",
-  "version": 3,
+  "version": 4,
   "pages": [
     {
       "width": 1447,
@@ -29,8 +30,8 @@
       "page": 0,
       "required": false,
       "rect": [
-        0.41,
-        0.315,
+        0.342,
+        0.365,
         0.27,
         0.026
       ],
@@ -54,8 +55,8 @@
           "value": "Mr",
           "label": "Mr",
           "rect": [
-            0.41,
-            0.315,
+            0.342,
+            0.365,
             0.035,
             0.026
           ],
@@ -65,8 +66,8 @@
           "value": "Mrs",
           "label": "Mrs",
           "rect": [
-            0.452,
-            0.315,
+            0.384,
+            0.365,
             0.042,
             0.026
           ],
@@ -76,8 +77,8 @@
           "value": "Miss",
           "label": "Miss",
           "rect": [
-            0.5,
-            0.315,
+            0.432,
+            0.365,
             0.048,
             0.026
           ],
@@ -87,8 +88,8 @@
           "value": "Others",
           "label": "Others",
           "rect": [
-            0.555,
-            0.315,
+            0.487,
+            0.365,
             0.066,
             0.026
           ],
@@ -103,12 +104,12 @@
       "page": 0,
       "required": true,
       "rect": [
-        0.64,
-        0.329352,
-        0.245,
+        0.49,
+        0.379352,
+        0.39,
         0.022
       ],
-      "dottedLineY": 0.344,
+      "dottedLineY": 0.394,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -136,11 +137,11 @@
       "required": false,
       "rect": [
         0.425,
-        0.361352,
+        0.411352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.376,
+      "dottedLineY": 0.426,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -168,11 +169,11 @@
       "required": true,
       "rect": [
         0.425,
-        0.397352,
+        0.447352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.412,
+      "dottedLineY": 0.462,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -200,11 +201,11 @@
       "required": true,
       "rect": [
         0.425,
-        0.433352,
+        0.483352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.448,
+      "dottedLineY": 0.498,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -232,11 +233,11 @@
       "required": true,
       "rect": [
         0.425,
-        0.469352,
+        0.519352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.484,
+      "dottedLineY": 0.534,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -264,11 +265,11 @@
       "required": true,
       "rect": [
         0.425,
-        0.505352,
+        0.555352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.52,
+      "dottedLineY": 0.57,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -295,11 +296,11 @@
       "required": true,
       "rect": [
         0.425,
-        0.541352,
+        0.591352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.556,
+      "dottedLineY": 0.606,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -326,11 +327,11 @@
       "required": false,
       "rect": [
         0.425,
-        0.577352,
+        0.627352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.592,
+      "dottedLineY": 0.642,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -357,11 +358,11 @@
       "required": false,
       "rect": [
         0.425,
-        0.613352,
+        0.663352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.628,
+      "dottedLineY": 0.678,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -389,11 +390,11 @@
       "required": false,
       "rect": [
         0.425,
-        0.649352,
+        0.699352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.664,
+      "dottedLineY": 0.714,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -420,11 +421,11 @@
       "required": false,
       "rect": [
         0.425,
-        0.715352,
+        0.765352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.73,
+      "dottedLineY": 0.78,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -452,11 +453,11 @@
       "required": false,
       "rect": [
         0.425,
-        0.745352,
+        0.795352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.76,
+      "dottedLineY": 0.81,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -483,11 +484,11 @@
       "required": false,
       "rect": [
         0.425,
-        0.775352,
+        0.825352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.79,
+      "dottedLineY": 0.84,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -514,11 +515,11 @@
       "required": false,
       "rect": [
         0.425,
-        0.820352,
+        0.870352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.835,
+      "dottedLineY": 0.885,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -546,11 +547,11 @@
       "required": false,
       "rect": [
         0.425,
-        0.850352,
+        0.900352,
         0.46,
         0.022
       ],
-      "dottedLineY": 0.865,
+      "dottedLineY": 0.915,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
