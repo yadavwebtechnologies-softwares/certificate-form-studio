@@ -1,245 +1,328 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Certificate Form Studio — fill, position and export certificate forms with realistic handwriting-style text." />
   <title>Certificate Form Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Handwriting-style fonts (loaded before export by js/fonts.js) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Application styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
-  <div id="pin-screen" class="pin-screen">
-    <div class="pin-card">
-      <div class="brand-mark">CF</div>
-      <p class="eyebrow">PRIVATE WORKSPACE</p>
-      <h1>Certificate Form Studio</h1>
-      <p class="muted">Enter your access PIN to continue.</p>
-      <form id="pin-form" class="pin-form">
-        <label for="pin-input">Access PIN</label>
-        <input id="pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter PIN" required>
-        <button class="btn btn-primary btn-block" type="submit">Unlock workspace</button>
-        <p id="pin-error" class="error-text" role="alert"></p>
-      </form>
-      <p class="security-note">Basic client-side access gate only. Do not use it to protect confidential information on a public GitHub Pages site.</p>
+
+  <!-- ============================================================= -->
+  <!-- HEADER                                                        -->
+  <!-- ============================================================= -->
+  <header class="app-header" role="banner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✎</span>
+      <span class="brand-name">Certificate Form Studio</span>
     </div>
-  </div>
+    <div class="header-actions">
+      <button type="button" id="btn-export-page" class="btn btn-primary" title="Export the current page as a high-resolution PNG">
+        Export PNG
+      </button>
+      <button type="button" id="btn-export-all" class="btn" title="Export every page of the current certificate as separate PNG files">
+        Export All Pages
+      </button>
+      <button type="button" id="btn-save-all" class="btn" title="Save all placements and form data for this certificate">
+        Save
+      </button>
+    </div>
+  </header>
 
-  <div id="app-shell" class="app-shell hidden">
-    <header class="topbar">
-      <div class="brand-lockup">
-        <div class="brand-mark small">CF</div>
-        <div>
-          <div class="brand-name">Certificate Form Studio</div>
-          <div class="brand-subtitle">Template-based form filling</div>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <span class="privacy-pill"><span class="privacy-dot"></span> Browser-only processing</span>
-        <button id="admin-settings-btn" class="btn btn-outline" type="button">Admin Settings</button>
-        <button id="lock-btn" class="btn btn-quiet" type="button">Lock</button>
-      </div>
-    </header>
+  <!-- ============================================================= -->
+  <!-- MAIN LAYOUT                                                   -->
+  <!-- ============================================================= -->
+  <div class="app-layout">
 
-    <main id="dashboard" class="dashboard content-wrap">
-      <section class="welcome-row">
-        <div>
-          <p class="eyebrow">FORM LIBRARY</p>
-          <h1>Select an application</h1>
-          <p class="muted">Choose a certificate to load its original page images and matching input fields.</p>
+    <!-- ----------------------------------------------------------- -->
+    <!-- LEFT PANEL                                                  -->
+    <!-- ----------------------------------------------------------- -->
+    <aside class="panel panel-left" id="panel-left" aria-label="Controls">
+
+      <!-- Certificate selection -->
+      <section class="panel-section">
+        <h2 class="panel-title">Certificate</h2>
+        <div class="form-row">
+          <label for="cert-select" class="form-label">Certificate type</label>
+          <select id="cert-select" class="input-select" aria-label="Select certificate type">
+            <option value="">Loading certificates…</option>
+          </select>
         </div>
-        <div class="library-count"><strong id="certificate-count">4</strong><span>certificates available</span></div>
+        <div id="cert-meta" class="cert-meta" hidden>
+          <span id="cert-meta-pages" class="meta-chip"></span>
+          <span id="cert-meta-fields" class="meta-chip"></span>
+        </div>
       </section>
-      <section id="certificate-grid" class="certificate-grid" aria-label="Certificate templates"></section>
-      <section id="admin-settings-panel" class="panel hidden" aria-labelledby="admin-settings-title">
-        <div class="panel-heading">
-          <div>
-            <p class="eyebrow">ADMINISTRATION</p>
-            <h2 id="admin-settings-title">Certificate Management</h2>
-          </div>
-          <button id="close-admin-settings" class="btn btn-quiet" type="button">Close</button>
-        </div>
-        <p class="muted">Manage which repository certificates are available in this software. Removing a certificate here never deletes its repository files.</p>
-        <div class="admin-summary">
-          <div><strong id="repository-certificate-count">0</strong><span>Repository certificates</span></div>
-          <div><strong id="allotted-certificate-count">0</strong><span>Allotted to software</span></div>
-        </div>
-        <div class="admin-certificate-columns">
-          <section>
-            <h3>Repository catalogue</h3>
-            <p class="muted small-text">Certificates stored in the repository.</p>
-            <div id="repository-certificate-list" class="admin-certificate-list"></div>
-          </section>
-          <section>
-            <h3>Allotted certificates</h3>
-            <p class="muted small-text">Only these certificates appear on the home screen.</p>
-            <div id="allotted-certificate-list" class="admin-certificate-list"></div>
-          </section>
-        </div>
-        <p id="certificate-management-status" class="muted small-text" role="status" aria-live="polite"></p>
-        <section class="admin-security-settings" aria-labelledby="admin-pin-title">
-          <h3 id="admin-pin-title">PIN Access Management</h3>
-          <p class="muted small-text">Change the access PIN for this browser. Existing certificate allotments and saved placement settings will remain unchanged.</p>
-          <form id="admin-pin-form" class="admin-pin-form">
-            <label for="current-admin-pin">Current PIN</label>
-            <input id="current-admin-pin" type="password" inputmode="numeric" autocomplete="current-password" required>
-            <label for="new-admin-pin">New PIN</label>
-            <input id="new-admin-pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" required>
-            <label for="confirm-admin-pin">Confirm new PIN</label>
-            <input id="confirm-admin-pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" required>
-            <button class="btn btn-primary" type="submit">Update PIN</button>
-            <p id="admin-pin-status" class="muted small-text" role="status" aria-live="polite"></p>
-          </form>
-          <p class="security-note">Static-site limitation: a PIN saved in browser storage is a casual access gate, not secure authentication. It applies only in this browser and can be bypassed by someone inspecting the public site.</p>
-        </section>
-        <p class="security-note">Allotment settings are stored in this browser only. They do not sync to other devices.</p>
-      </section>
-      <div class="notice-card">
-        <div class="notice-icon">i</div>
-        <div>
-          <strong>Original templates stay unchanged</strong>
-          <p>Applicant details are drawn as separate overlays in the browser. Export creates PNG copies; the source images in the repository are never edited.</p>
-        </div>
-      </div>
-    </main>
 
-    <main id="workspace" class="workspace content-wrap hidden">
-      <div class="workspace-heading">
-        <div>
-          <button id="back-to-library" class="back-link" type="button">← All certificates</button>
-          <p class="eyebrow" id="workspace-code">CERTIFICATE WORKSPACE</p>
-          <h1 id="workspace-title">Certificate</h1>
-          <p id="workspace-description" class="muted"></p>
+      <!-- Text appearance -->
+      <section class="panel-section">
+        <h2 class="panel-title">Text Appearance</h2>
+
+        <div class="form-row">
+          <label for="global-font" class="form-label">Font family</label>
+          <select id="global-font" class="input-select">
+            <option value="Kalam">Kalam</option>
+            <option value="Caveat">Caveat</option>
+            <option value="Patrick Hand">Patrick Hand</option>
+          </select>
         </div>
-        <div class="workspace-actions">
-          <label class="case-switch" for="case-mode">
-            <span>Text case</span>
-            <select id="case-mode">
-              <option value="upper" selected>UPPERCASE</option>
-              <option value="asTyped">Uppercase + Lowercase</option>
-            </select>
+
+        <div class="form-row">
+          <label for="global-font-size" class="form-label">Base font size (px)</label>
+          <input id="global-font-size" class="input-number" type="number" min="6" max="200" step="1" value="28" />
+        </div>
+
+        <div class="form-row">
+          <label for="global-font-weight" class="form-label">Font weight</label>
+          <select id="global-font-weight" class="input-select">
+            <option value="300">Light</option>
+            <option value="400" selected>Regular</option>
+            <option value="600">Semi-bold</option>
+            <option value="700">Bold</option>
+          </select>
+        </div>
+
+        <div class="form-row form-row-inline">
+          <label for="global-handwriting" class="form-label">
+            Handwriting variation
           </label>
-          <button id="layout-toggle" class="btn btn-outline" type="button">Adjust placement</button>
+          <input id="global-handwriting" type="checkbox" checked />
         </div>
+        <p class="hint-text">Subtle, controlled variation in letter spacing, baseline and rotation to make text look natural. Never distorts alignment.</p>
+      </section>
+
+      <!-- Dynamic form fields -->
+      <section class="panel-section">
+        <h2 class="panel-title">Form Fields</h2>
+        <div id="field-list" class="field-list" aria-live="polite">
+          <p class="hint-text">Select a certificate to load its fields.</p>
+        </div>
+      </section>
+
+      <!-- Signature -->
+      <section class="panel-section">
+        <h2 class="panel-title">Signature</h2>
+        <div class="btn-row">
+          <button type="button" id="btn-open-signature" class="btn">Draw Signature</button>
+          <button type="button" id="btn-clear-signature" class="btn">Clear</button>
+        </div>
+        <div class="form-row form-row-inline">
+          <label for="signature-enabled" class="form-label">Show signature on form</label>
+          <input id="signature-enabled" type="checkbox" />
+        </div>
+        <p class="hint-text">Draw with mouse or touch, or upload an image with a transparent background. Signature is placed in the configured signature field.</p>
+      </section>
+
+    </aside>
+
+    <!-- ----------------------------------------------------------- -->
+    <!-- CENTER PANEL — PREVIEW                                      -->
+    <!-- ----------------------------------------------------------- -->
+    <main class="panel-main" aria-label="Preview">
+
+      <!-- Canvas toolbar -->
+      <div class="canvas-toolbar" role="toolbar" aria-label="Preview controls">
+        <button type="button" id="btn-prev-page" class="btn btn-icon" title="Previous page" aria-label="Previous page">‹</button>
+        <span id="page-indicator" class="page-indicator">Page 0 of 0</span>
+        <button type="button" id="btn-next-page" class="btn btn-icon" title="Next page" aria-label="Next page">›</button>
+
+        <span class="toolbar-spacer"></span>
+
+        <button type="button" id="btn-zoom-out" class="btn btn-icon" title="Zoom out" aria-label="Zoom out">−</button>
+        <span id="zoom-label" class="zoom-label">100%</span>
+        <button type="button" id="btn-zoom-in" class="btn btn-icon" title="Zoom in" aria-label="Zoom in">+</button>
+        <button type="button" id="btn-zoom-fit" class="btn" title="Fit page to view">Fit</button>
+
+        <span class="toolbar-sep" aria-hidden="true"></span>
+
+        <button type="button" id="btn-toggle-placement" class="btn" title="Show or hide the placement panel" aria-pressed="true">
+          Placement
+        </button>
       </div>
 
-      <div id="layout-toolbar" class="layout-toolbar hidden">
-        <div>
-          <strong>Placement adjustment mode</strong>
-          <p>Canvas par field/checkbox marker ko drag karke position adjust karo. Exact values ke liye selected field ke X/Y/W/H controls use karo.</p>
-        </div>
-        <div class="layout-actions">
-          <button id="save-layout" class="btn btn-primary" type="button">Save layout</button>
-          <button id="download-config" class="btn btn-outline" type="button">Download fields.json</button>
-          <button id="reset-layout" class="btn btn-quiet" type="button">Reset positions</button>
-        </div>
-        <div id="selected-position-controls" class="position-controls hidden"></div>
+      <!-- Canvas stage -->
+      <div class="canvas-stage" id="canvas-stage">
+        <canvas id="preview-canvas" class="preview-canvas" aria-label="Certificate preview"></canvas>
+        <div id="preview-message" class="preview-message" hidden></div>
       </div>
 
-      <div class="workspace-grid">
-        <section class="input-panel panel">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">APPLICANT INFORMATION</p>
-              <h2>Enter details</h2>
-            </div>
-            <span class="optional-tag">All fields optional</span>
-          </div>
-          <p class="panel-intro">Fill only the information you have. Blank fields remain blank in the preview.</p>
-          <section class="font-settings" aria-label="Text font settings">
-            <div class="font-settings-heading"><strong>Text appearance</strong><span>Applies to certificate text</span></div>
-            <label for="certificate-font">Font style</label>
-            <select id="certificate-font">
-              <option value="Kalam, cursive" selected>Kalam — Natural handwriting</option>
-              <option value="Caveat, cursive">Caveat — Cursive handwriting</option>
-              <option value="'Patrick Hand', cursive">Patrick Hand — Simple handwriting</option>
-              <option value="Arial, sans-serif">Arial</option>
-              <option value="Georgia, serif">Georgia</option>
-              <option value="'Times New Roman', serif">Times New Roman</option>
-              <option value="'Courier New', monospace">Courier New</option>
-              <option value="Verdana, sans-serif">Verdana</option>
-              <option value="Tahoma, sans-serif">Tahoma</option>
-              <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
-              <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
-              <option value="cursive">Cursive</option>
-              <option value="system-ui, sans-serif">System UI</option>
-              <option value="fantasy">Fantasy</option>
-              <option value="monospace">Monospace</option>
-            </select>
-            <label for="certificate-font-size">Font size (px)</label>
-            <div class="font-size-setting">
-              <input id="certificate-font-size" type="range" min="10" max="40" step="1" value="20">
-              <input id="certificate-font-size-number" type="number" min="10" max="40" step="1" value="20" aria-label="Font size in pixels">
-            </div>
-            <p class="font-settings-note">Adjust the overall writing size. You can still fine-tune individual fields in placement mode.</p>
-            <label for="certificate-font-weight">Font weight</label>
-            <select id="certificate-font-weight">
-              <option value="400">Normal</option>
-              <option value="700">Bold</option>
-              <option value="300">Thin</option>
-              <option value="custom">Custom</option>
-            </select>
-            <label id="custom-font-weight-label" for="custom-font-weight" class="hidden">Custom weight (100–900)</label>
-            <input id="custom-font-weight" class="hidden" type="number" min="100" max="900" step="100" value="500">
-            <p class="font-settings-note">Font settings are saved in this browser. Actual appearance depends on fonts available on the device.</p>
-          </section>
-          <div id="fields-form" class="fields-form"></div>
-          <div class="input-footer">
-            <button id="clear-form" class="btn btn-quiet" type="button">Clear entered details</button>
-            <p>Details are not uploaded to a server or saved automatically.</p>
-          </div>
-        </section>
-
-        <section class="preview-panel panel">
-          <div class="panel-heading preview-heading">
-            <div>
-              <p class="eyebrow">LIVE PREVIEW</p>
-              <h2>Original form + overlays</h2>
-            </div>
-            <span class="preview-live"><span></span> Live</span>
-          </div>
-          <div class="page-toolbar">
-            <div id="page-tabs" class="page-tabs"></div>
-            <div class="export-actions">
-              <button id="export-current" class="btn btn-outline" type="button">Export this page PNG</button>
-              <button id="export-all" class="btn btn-primary" type="button">Export all PNGs</button>
-            </div>
-          </div>
-          <div class="preview-caption"><span id="preview-page-label">Page 1</span><span id="preview-dimensions"></span></div>
-          <div class="canvas-wrap">
-            <canvas id="preview-canvas" aria-label="Selected application form page preview"></canvas>
-            <div id="other-pages" class="other-pages" aria-label="Other application pages"></div>
-          </div>
-          <div class="preview-footnote">PNG export keeps the original page image and places entered values on top. Signatures must be drawn or uploaded by the applicant.</div>
-        </section>
+      <!-- Status bar -->
+      <div class="status-bar" id="status-bar" role="status" aria-live="polite">
+        Ready.
       </div>
+
     </main>
-    <footer class="site-footer">Certificate Form Studio <span>•</span> Static GitHub Pages build <span>•</span> No applicant data backend</footer>
+
+    <!-- ----------------------------------------------------------- -->
+    <!-- RIGHT PANEL — PLACEMENT                                     -->
+    <!-- ----------------------------------------------------------- -->
+    <aside class="panel panel-placement" id="placement-panel" aria-label="Placement editor">
+      <h2 class="panel-title">Placement</h2>
+
+      <div id="placement-empty" class="placement-empty">
+        <p class="hint-text">Select a field on the form or in the list to edit its position, size, alignment and font.</p>
+      </div>
+
+      <div id="placement-controls" hidden>
+
+        <div class="placement-field-name">
+          <span class="placement-label">Field</span>
+          <strong id="placement-field-name">—</strong>
+        </div>
+
+        <!-- Position -->
+        <div class="placement-grid">
+          <div class="form-row">
+            <label for="pos-x" class="form-label">X (0–1)</label>
+            <input id="pos-x" class="input-number" type="number" min="0" max="1" step="0.001" />
+          </div>
+          <div class="form-row">
+            <label for="pos-y" class="form-label">Y (0–1)</label>
+            <input id="pos-y" class="input-number" type="number" min="0" max="1" step="0.001" />
+          </div>
+          <div class="form-row">
+            <label for="pos-w" class="form-label">Width (0–1)</label>
+            <input id="pos-w" class="input-number" type="number" min="0.001" max="1" step="0.001" />
+          </div>
+          <div class="form-row">
+            <label for="pos-h" class="form-label">Height (0–1)</label>
+            <input id="pos-h" class="input-number" type="number" min="0.001" max="1" step="0.001" />
+          </div>
+        </div>
+
+        <!-- Font -->
+        <div class="placement-grid">
+          <div class="form-row">
+            <label for="pos-font-size" class="form-label">Font size (px)</label>
+            <input id="pos-font-size" class="input-number" type="number" min="4" max="400" step="1" />
+          </div>
+          <div class="form-row">
+            <label for="pos-font-family" class="form-label">Font</label>
+            <select id="pos-font-family" class="input-select">
+              <option value="Kalam">Kalam</option>
+              <option value="Caveat">Caveat</option>
+              <option value="Patrick Hand">Patrick Hand</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="pos-font-weight" class="form-label">Weight</label>
+            <select id="pos-font-weight" class="input-select">
+              <option value="300">Light</option>
+              <option value="400">Regular</option>
+              <option value="600">Semi-bold</option>
+              <option value="700">Bold</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="pos-baseline" class="form-label">Baseline</label>
+            <select id="pos-baseline" class="input-select">
+              <option value="top">Top</option>
+              <option value="middle" selected>Middle</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Alignment -->
+        <div class="form-row">
+          <span class="form-label">Text alignment</span>
+          <div class="align-buttons" role="group" aria-label="Text alignment">
+            <button type="button" class="btn btn-align" data-align="left" title="Align left">Left</button>
+            <button type="button" class="btn btn-align" data-align="center" title="Align center">Center</button>
+            <button type="button" class="btn btn-align" data-align="right" title="Align right">Right</button>
+          </div>
+        </div>
+
+        <!-- Multiline -->
+        <div class="form-row form-row-inline">
+          <label for="pos-multiline" class="form-label">Allow multiline wrap</label>
+          <input id="pos-multiline" type="checkbox" />
+        </div>
+
+        <!-- Actions -->
+        <div class="placement-actions">
+          <button type="button" id="btn-reset-field" class="btn" title="Reset the selected field to its default configuration">Reset Field</button>
+          <button type="button" id="btn-reset-page" class="btn" title="Reset all fields on the current page">Reset Page</button>
+          <button type="button" id="btn-reset-layout" class="btn btn-danger" title="Reset the entire certificate layout">Reset Layout</button>
+        </div>
+
+      </div>
+    </aside>
+
   </div>
 
-  <div id="signature-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="signature-modal-title">
-    <div class="modal-card">
-      <div class="modal-heading">
-        <div>
-          <p class="eyebrow">REAL APPLICANT SIGNATURE</p>
-          <h2 id="signature-modal-title">Add signature</h2>
+  <!-- ============================================================= -->
+  <!-- SIGNATURE MODAL                                               -->
+  <!-- ============================================================= -->
+  <div class="modal" id="signature-modal" hidden role="dialog" aria-modal="true" aria-labelledby="signature-modal-title">
+    <div class="modal-backdrop" data-close-modal="signature-modal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="signature-modal-title">Signature</h3>
+        <button type="button" class="modal-close" data-close-modal="signature-modal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="signature-pad-wrap">
+          <canvas id="signature-pad" class="signature-pad" width="600" height="240" aria-label="Signature drawing area"></canvas>
         </div>
-        <button id="close-signature" class="icon-btn" type="button" aria-label="Close">×</button>
+        <p class="hint-text">Draw your signature with a mouse, stylus or finger. It will be placed inside the configured signature field.</p>
+        <div class="btn-row">
+          <button type="button" id="btn-signature-clear" class="btn">Clear Pad</button>
+          <label class="btn btn-file">
+            Upload Image
+            <input id="signature-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          </label>
+        </div>
       </div>
-      <p class="muted small-text">Applicant ko apni actual signature mouse, touch ya stylus se draw karne dein, ya existing signature image upload karein.</p>
-      <canvas id="signature-pad" width="900" height="240"></canvas>
-      <div class="modal-actions">
-        <label class="btn btn-outline upload-label">Upload signature image<input id="signature-upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
-        <button id="clear-signature" class="btn btn-quiet" type="button">Clear</button>
-        <button id="save-signature" class="btn btn-primary" type="button">Use this signature</button>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="signature-modal">Cancel</button>
+        <button type="button" id="btn-signature-save" class="btn btn-primary">Use Signature</button>
       </div>
-      <p id="signature-message" class="muted tiny-text">Only the signature image is kept temporarily in this browser tab.</p>
     </div>
   </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/app.js?v=20261227-prc-handwriting3"></script>
+  <!-- ============================================================= -->
+  <!-- CONFIRMATION MODAL                                            -->
+  <!-- ============================================================= -->
+  <div class="modal" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-backdrop" data-close-modal="confirm-modal"></div>
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Confirm</h3>
+        <button type="button" class="modal-close" data-close-modal="confirm-modal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message">Are you sure?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-confirm-cancel" class="btn">Cancel</button>
+        <button type="button" id="btn-confirm-ok" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- SCRIPT                                                        -->
+  <!-- ============================================================= -->
+  <script type="module" src="js/app.js"></script>
+
+  <noscript>
+    <div class="noscript-warning">
+      Certificate Form Studio requires JavaScript to be enabled.
+    </div>
+  </noscript>
+
 </body>
 </html>
