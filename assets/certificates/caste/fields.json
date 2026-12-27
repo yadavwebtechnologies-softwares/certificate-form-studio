@@ -1,560 +1,565 @@
 {
-  "certificateId": "caste-certificate",
-  "title": "Caste Certificate",
-  "pageCount": 2,
-  "coordinateSystem": "normalized-0-to-1",
-  "notes": "Caste Certificate 2-page configuration. Text fields use independent baseline values supported by the updated app.js renderer. The original source images are 1447x2048 pixels. Horizontal writing-area positions and checkbox anchors are retained from the supplied map; text baselines are aligned near the dotted writing rows. Applicant name supports the two original name lines. These are initial calibration values and should be visually checked in the live preview at 100% zoom. Original page images must never be modified.",
+  "_notes": [
+    "Caste Certificate application form — Government of Assam.",
+    "Page 1 = header + applicant details (page-1.jpg).",
+    "Page 2 = address fields + attachment list + declaration + signatures (page-2.jpg).",
+    "Page dimensions assume A4 at 300 DPI (2480 x 3508 px). If your images have a",
+    "different size or aspect ratio, update width/height here and re-normalize rects.",
+    "Coordinates are initial estimates from visual inspection of the supplied images.",
+    "Fine-tuning is done through the app's Placement panel (stored separately).",
+    "Choice option rects are positioned over the printed option text so a tick mark",
+    "lands on the chosen option.",
+    "Applicant Name uses a title choice (Mr/Mrs/Miss/Others) plus a name text field",
+    "on the second dotted row.",
+    "Declaration checkbox is set required=true (legally required even though the",
+    "printed form does not show a * next to it). Change to false if you prefer."
+  ],
+  "id": "caste",
+  "name": "Caste Certificate",
+  "version": 1,
+  "pages": [
+    { "width": 2480, "height": 3508, "image": "page-1.jpg" },
+    { "width": 2480, "height": 3508, "image": "page-2.jpg" }
+  ],
   "fields": [
+
     {
-      "id": "application_category",
+      "id": "application_for",
       "label": "Application For (SC / ST(H) / ST(P) / OBC / MOBC)",
-      "section": "Application Details",
       "type": "choice",
-      "page": 1,
+      "page": 0,
+      "required": true,
+      "rect": [0.470, 0.290, 0.370, 0.036],
+      "fontSize": 40,
+      "minFontSize": 20,
+      "maxFontSize": 60,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
+      "textAlign": "left",
+      "baseline": "middle",
+      "multiline": false,
+      "markType": "tick",
+      "visible": true,
       "options": [
-        "SC",
-        "ST(H)",
-        "ST(P)",
-        "OBC",
-        "MOBC"
-      ],
-      "anchors": {
-        "SC": {
-          "x": 0.346,
-          "y": 0.315,
-          "w": 0.03,
-          "h": 0.02
-        },
-        "ST(H)": {
-          "x": 0.382,
-          "y": 0.315,
-          "w": 0.05,
-          "h": 0.02
-        },
-        "ST(P)": {
-          "x": 0.438,
-          "y": 0.315,
-          "w": 0.05,
-          "h": 0.02
-        },
-        "OBC": {
-          "x": 0.496,
-          "y": 0.315,
-          "w": 0.044,
-          "h": 0.02
-        },
-        "MOBC": {
-          "x": 0.544,
-          "y": 0.315,
-          "w": 0.056,
-          "h": 0.02
-        }
-      }
+        { "value": "SC",    "label": "SC",    "rect": [0.478, 0.292, 0.042, 0.032], "markType": "tick" },
+        { "value": "ST(H)", "label": "ST(H)", "rect": [0.528, 0.292, 0.062, 0.032], "markType": "tick" },
+        { "value": "ST(P)", "label": "ST(P)", "rect": [0.598, 0.292, 0.062, 0.032], "markType": "tick" },
+        { "value": "OBC",   "label": "OBC",   "rect": [0.668, 0.292, 0.052, 0.032], "markType": "tick" },
+        { "value": "MOBC",  "label": "MOBC",  "rect": [0.728, 0.292, 0.066, 0.032], "markType": "tick" }
+      ]
     },
+
     {
-      "id": "salutation",
-      "label": "Applicant salutation",
-      "section": "Applicant Details",
+      "id": "applicant_title",
+      "label": "Applicant's Title (Mr / Mrs / Miss / Others)",
       "type": "choice",
-      "page": 1,
+      "page": 0,
+      "required": false,
+      "rect": [0.460, 0.334, 0.200, 0.032],
+      "fontSize": 40,
+      "minFontSize": 20,
+      "maxFontSize": 60,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
+      "textAlign": "left",
+      "baseline": "middle",
+      "multiline": false,
+      "markType": "tick",
+      "visible": true,
       "options": [
-        "Mr",
-        "Mrs",
-        "Miss",
-        "Others"
-      ],
-      "anchors": {
-        "Mr": {
-          "x": 0.455,
-          "y": 0.357,
-          "w": 0.027,
-          "h": 0.02
-        },
-        "Mrs": {
-          "x": 0.486,
-          "y": 0.357,
-          "w": 0.036,
-          "h": 0.02
-        },
-        "Miss": {
-          "x": 0.528,
-          "y": 0.357,
-          "w": 0.038,
-          "h": 0.02
-        },
-        "Others": {
-          "x": 0.572,
-          "y": 0.357,
-          "w": 0.06,
-          "h": 0.02
-        }
-      }
+        { "value": "Mr",     "label": "Mr",     "rect": [0.462, 0.336, 0.032, 0.030], "markType": "tick" },
+        { "value": "Mrs",    "label": "Mrs",    "rect": [0.498, 0.336, 0.040, 0.030], "markType": "tick" },
+        { "value": "Miss",   "label": "Miss",   "rect": [0.542, 0.336, 0.045, 0.030], "markType": "tick" },
+        { "value": "Others", "label": "Others", "rect": [0.590, 0.336, 0.062, 0.030], "markType": "tick" }
+      ]
     },
+
     {
       "id": "applicant_name",
       "label": "Applicant's Name",
-      "section": "Applicant Details",
-      "type": "textarea",
-      "page": 1,
-      "rect": [
-        0.635,
-        0.351562,
-        0.275,
-        0.081055
-      ],
-      "baseline": 0.18,
-      "fontSize": 25,
-      "minFontSize": 12,
-      "maxFontSize": 28,
-      "lineHeight": 2.9,
+      "type": "text",
+      "page": 0,
+      "required": true,
+      "rect": [0.470, 0.362, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "notes": "Shifted horizontally so the applicant name begins after the printed Mr/Mrs/Miss/Others options and does not overlap the salutation text."
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 80,
+      "placeholder": "Full name as per documents",
+      "visible": true
     },
+
     {
-      "id": "mobile_number",
-      "label": "Applicant's Mobile Number",
-      "section": "Applicant Details",
-      "type": "number",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.411133,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "id": "mobile_no",
+      "label": "Applicant's Mobile No",
+      "type": "text",
+      "page": 0,
+      "required": true,
+      "rect": [0.470, 0.404, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 15,
+      "placeholder": "10-digit mobile number",
+      "visible": true
     },
+
     {
       "id": "date_of_birth",
       "label": "Date of Birth",
-      "section": "Applicant Details",
-      "type": "date",
-      "format": "dd/mm/yyyy",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.453613,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "type": "text",
+      "page": 0,
+      "required": true,
+      "rect": [0.470, 0.444, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 12,
+      "placeholder": "DD/MM/YYYY",
+      "visible": true
     },
+
     {
       "id": "caste_tribe_community",
       "label": "Applicant's Caste / Tribe / Community",
-      "section": "Applicant Details",
       "type": "text",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.512695,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": true,
+      "rect": [0.470, 0.484, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 80,
+      "visible": true
     },
+
     {
       "id": "sub_category",
       "label": "Sub-Category",
-      "section": "Applicant Details",
       "type": "text",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.539551,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": false,
+      "rect": [0.470, 0.524, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 80,
+      "visible": true
     },
+
     {
       "id": "father_name",
       "label": "Father's Name",
-      "section": "Family Details",
       "type": "text",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.58252,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": true,
+      "rect": [0.470, 0.564, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 80,
+      "visible": true
     },
+
     {
       "id": "mother_name",
       "label": "Mother's Name",
-      "section": "Family Details",
       "type": "text",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.625,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": true,
+      "rect": [0.470, 0.604, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 80,
+      "visible": true
     },
+
     {
-      "id": "epic_number",
-      "label": "EPIC Number",
-      "section": "Additional Details",
+      "id": "epic_no",
+      "label": "EPIC No",
       "type": "text",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.668457,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": false,
+      "rect": [0.470, 0.644, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 15,
+      "visible": true
     },
+
     {
       "id": "email",
       "label": "Email",
-      "section": "Additional Details",
       "type": "email",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.710938,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": false,
+      "rect": [0.470, 0.684, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 80,
+      "visible": true
     },
+
     {
       "id": "address_line_1",
       "label": "Address Line 1",
-      "section": "Address",
       "type": "text",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.796875,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": false,
+      "rect": [0.470, 0.756, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 80,
+      "visible": true
     },
+
     {
       "id": "address_line_2",
       "label": "Address Line 2",
-      "section": "Address",
       "type": "text",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.839844,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": false,
+      "rect": [0.470, 0.796, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 80,
+      "visible": true
     },
+
     {
       "id": "state",
       "label": "State",
-      "section": "Address",
       "type": "text",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.882324,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": true,
+      "rect": [0.470, 0.836, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 40,
+      "defaultValue": "Assam",
+      "visible": true
     },
+
     {
       "id": "district",
       "label": "District",
-      "section": "Address",
       "type": "text",
-      "page": 1,
-      "rect": [
-        0.455,
-        0.90918,
-        0.425,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 0,
+      "required": true,
+      "rect": [0.470, 0.876, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 40,
+      "visible": true
     },
+
     {
       "id": "subdivision",
       "label": "Subdivision",
-      "section": "Locality Details",
       "type": "text",
-      "page": 2,
-      "rect": [
-        0.455,
-        0.070801,
-        0.42,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 1,
+      "required": true,
+      "rect": [0.470, 0.060, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 60,
+      "visible": true
     },
+
     {
       "id": "circle_office",
       "label": "Circle Office",
-      "section": "Locality Details",
       "type": "text",
-      "page": 2,
-      "rect": [
-        0.455,
-        0.097168,
-        0.42,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 1,
+      "required": true,
+      "rect": [0.470, 0.100, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 60,
+      "visible": true
     },
+
     {
       "id": "mouza",
       "label": "Mouza",
-      "section": "Locality Details",
       "type": "text",
-      "page": 2,
-      "rect": [
-        0.455,
-        0.123535,
-        0.42,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 1,
+      "required": true,
+      "rect": [0.470, 0.140, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 60,
+      "visible": true
     },
+
     {
       "id": "village",
       "label": "Village",
-      "section": "Locality Details",
       "type": "text",
-      "page": 2,
-      "rect": [
-        0.455,
-        0.150391,
-        0.42,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 1,
+      "required": true,
+      "rect": [0.470, 0.180, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 60,
+      "visible": true
     },
+
     {
-      "id": "police_station",
-      "label": "Police Station",
-      "section": "Locality Details",
+      "id": "police",
+      "label": "Police",
       "type": "text",
-      "page": 2,
-      "rect": [
-        0.455,
-        0.176758,
-        0.42,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 1,
+      "required": true,
+      "rect": [0.470, 0.220, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 60,
+      "visible": true
     },
+
     {
       "id": "post_office",
       "label": "Post Office",
-      "section": "Locality Details",
       "type": "text",
-      "page": 2,
-      "rect": [
-        0.455,
-        0.203125,
-        0.42,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "page": 1,
+      "required": true,
+      "rect": [0.470, 0.260, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 60,
+      "visible": true
     },
+
     {
       "id": "pin_code",
-      "label": "PIN Code",
-      "section": "Locality Details",
-      "type": "number",
-      "page": 2,
-      "rect": [
-        0.455,
-        0.229492,
-        0.42,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
+      "label": "Pin Code",
+      "type": "text",
+      "page": 1,
+      "required": true,
+      "rect": [0.470, 0.300, 0.410, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
       "textAlign": "left",
-      "lineHeight": 1.12
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 6,
+      "placeholder": "6-digit PIN",
+      "visible": true
     },
+
     {
       "id": "declaration",
-      "label": "Declaration confirmed",
-      "section": "Declaration",
+      "label": "Declaration (I hereby declare that the information given above are true and correct)",
       "type": "checkbox",
-      "page": 2,
-      "anchors": {
-        "checked": {
-          "x": 0.095,
-          "y": 0.618,
-          "w": 0.025,
-          "h": 0.022
-        }
-      }
+      "page": 1,
+      "required": true,
+      "rect": [0.092, 0.610, 0.030, 0.028],
+      "fontSize": 40,
+      "minFontSize": 20,
+      "maxFontSize": 60,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
+      "textAlign": "left",
+      "baseline": "middle",
+      "multiline": false,
+      "markType": "tick",
+      "visible": true
     },
+
     {
-      "id": "application_date",
+      "id": "date",
       "label": "Date",
-      "section": "Date and Signature",
-      "type": "date",
-      "format": "dd/mm/yyyy",
-      "page": 2,
-      "rect": [
-        0.154803,
-        0.757812,
-        0.231513,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
-      "textAlign": "left"
+      "type": "text",
+      "page": 1,
+      "required": false,
+      "rect": [0.145, 0.755, 0.205, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
+      "textAlign": "left",
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 12,
+      "placeholder": "DD/MM/YYYY",
+      "visible": true
     },
+
     {
       "id": "place",
       "label": "Place",
-      "section": "Date and Signature",
       "type": "text",
-      "page": 2,
-      "rect": [
-        0.154803,
-        0.795898,
-        0.231513,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 24,
-      "minFontSize": 12,
-      "maxFontSize": 28,
-      "textAlign": "left"
+      "page": 1,
+      "required": false,
+      "rect": [0.145, 0.795, 0.205, 0.036],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
+      "textAlign": "left",
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 60,
+      "visible": true
     },
+
     {
-      "id": "applicant_signature_name",
-      "label": "Applicant name above signature label",
-      "section": "Date and Signature",
-      "type": "derived",
-      "derivedFrom": "applicant_name",
-      "page": 2,
-      "rect": [
-        0.597789,
-        0.737305,
-        0.24188,
-        0.021484
-      ],
-      "baseline": 0.59,
-      "fontSize": 22,
-      "minFontSize": 12,
-      "maxFontSize": 25,
-      "textAlign": "center"
-    },
-    {
-      "id": "applicant_signature",
-      "label": "Applicant's actual signature",
-      "section": "Date and Signature",
+      "id": "signature",
+      "label": "Signature of Applicant",
       "type": "signature",
-      "page": 2,
-      "rect": [
-        0.59,
-        0.704,
-        0.25,
-        0.045
-      ]
+      "page": 1,
+      "required": false,
+      "rect": [0.580, 0.705, 0.280, 0.060],
+      "fontSize": 40,
+      "minFontSize": 20,
+      "maxFontSize": 60,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
+      "textAlign": "left",
+      "baseline": "middle",
+      "multiline": false,
+      "visible": true
     }
+
   ]
 }
