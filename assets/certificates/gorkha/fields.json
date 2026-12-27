@@ -3,7 +3,7 @@
   "title": "Gorkha Community Certificate",
   "pageCount": 2,
   "coordinateSystem": "normalized-0-to-1",
-  "notes": "Gorkha Community Certificate configuration compatible with the current app.js renderer. All text positions use field-level baseline ratios (0 to 1), independent for each field. Original page images are 1447x2048 pixels. Applicant Name supports its two original writing lines. Address Line 1 supports three original lines and Address Line 2 supports two original lines. Supporting-document instructions and the unlabeled dotted line at the top of page 2 remain static and are not input fields. All software input fields are optional. Fine-tune individual fields in Adjust Placement after checking the live preview at actual page scale. Original source images must never be modified.",
+  "notes": "Initial coordinates were calibrated from the supplied 1447x2048 original Gorkha pages. Name/address support multiple original writing lines. Fine-tune field baselines in Adjust placement if needed; no original image pixels are modified.",
   "fields": [
     {
       "id": "salutation",
@@ -56,13 +56,15 @@
         0.421562,
         0.070801
       ],
-      "fontSize": 27,
-      "minFontSize": 12,
-      "maxFontSize": 30,
-      "baseline": 0.1862,
-      "textAlign": "left",
-      "lineHeight": 2.47,
-      "maxLines": 2
+      "textStyle": {
+        "fontSize": 27,
+        "minFontSize": 12,
+        "maxFontSize": 30,
+        "baselineOffsetPx": 27,
+        "lineGapPx": 67,
+        "maxLines": 2,
+        "paddingX": 3
+      }
     },
     {
       "id": "mobile_number",
@@ -76,12 +78,14 @@
         0.425017,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "gender",
@@ -95,12 +99,14 @@
         0.425017,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "date_of_birth",
@@ -114,13 +120,15 @@
         0.425017,
         0.021484
       ],
-      "format": "dd/mm/yyyy",
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      },
+      "format": "dd/mm/yyyy"
     },
     {
       "id": "father_name",
@@ -134,12 +142,14 @@
         0.425017,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "mother_name",
@@ -153,12 +163,14 @@
         0.425017,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "epic_number",
@@ -172,12 +184,14 @@
         0.425017,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "pan",
@@ -191,12 +205,14 @@
         0.425017,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "email",
@@ -210,12 +226,14 @@
         0.425017,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "address_line_1",
@@ -227,15 +245,17 @@
         0.454734,
         0.770996,
         0.425017,
-        0.107
+        0.100098
       ],
-      "fontSize": 24,
-      "minFontSize": 11,
-      "maxFontSize": 27,
-      "baseline": 0.1369,
-      "textAlign": "left",
-      "lineHeight": 2.77,
-      "maxLines": 3
+      "textStyle": {
+        "fontSize": 24,
+        "minFontSize": 11,
+        "maxFontSize": 27,
+        "baselineOffsetPx": 28,
+        "lineGapPx": 67,
+        "maxLines": 3,
+        "paddingX": 3
+      }
     },
     {
       "id": "address_line_2",
@@ -249,13 +269,15 @@
         0.425017,
         0.070801
       ],
-      "fontSize": 24,
-      "minFontSize": 11,
-      "maxFontSize": 27,
-      "baseline": 0.1931,
-      "textAlign": "left",
-      "lineHeight": 2.77,
-      "maxLines": 2
+      "textStyle": {
+        "fontSize": 24,
+        "minFontSize": 11,
+        "maxFontSize": 27,
+        "baselineOffsetPx": 28,
+        "lineGapPx": 67,
+        "maxLines": 2,
+        "paddingX": 3
+      }
     },
     {
       "id": "state",
@@ -269,12 +291,14 @@
         0.421562,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "district",
@@ -288,12 +312,14 @@
         0.421562,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "subdivision",
@@ -307,12 +333,14 @@
         0.421562,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "circle_office",
@@ -326,12 +354,14 @@
         0.421562,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "mouza",
@@ -345,12 +375,14 @@
         0.421562,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "village",
@@ -364,12 +396,14 @@
         0.421562,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "police_station",
@@ -383,12 +417,14 @@
         0.421562,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "post_office",
@@ -402,12 +438,14 @@
         0.421562,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "pin_code",
@@ -421,12 +459,14 @@
         0.421562,
         0.021484
       ],
-      "fontSize": 25,
-      "minFontSize": 11,
-      "maxFontSize": 29,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 25,
+        "minFontSize": 11,
+        "maxFontSize": 29,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "declaration",
@@ -451,17 +491,19 @@
       "page": 2,
       "rect": [
         0.154803,
-        0.759277,
+        0.811277,
         0.230131,
         0.021484
       ],
-      "format": "dd/mm/yyyy",
-      "fontSize": 24,
-      "minFontSize": 11,
-      "maxFontSize": 28,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 24,
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      },
+      "format": "dd/mm/yyyy"
     },
     {
       "id": "place",
@@ -471,16 +513,18 @@
       "page": 2,
       "rect": [
         0.154803,
-        0.79834,
+        0.84434,
         0.230131,
         0.021484
       ],
-      "fontSize": 24,
-      "minFontSize": 11,
-      "maxFontSize": 28,
-      "baseline": 0.6364,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 24,
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "baselineOffsetPx": 28,
+        "maxLines": 1,
+        "paddingX": 3
+      }
     },
     {
       "id": "applicant_signature_name",
@@ -494,13 +538,15 @@
         0.234969,
         0.020508
       ],
-      "derivedFrom": "applicant_name",
-      "fontSize": 22,
-      "minFontSize": 11,
-      "maxFontSize": 26,
-      "baseline": 0.6429,
-      "textAlign": "left",
-      "maxLines": 1
+      "textStyle": {
+        "fontSize": 22,
+        "minFontSize": 11,
+        "maxFontSize": 26,
+        "baselineOffsetPx": 27,
+        "maxLines": 1,
+        "paddingX": 2
+      },
+      "derivedFrom": "applicant_name"
     },
     {
       "id": "applicant_signature",
