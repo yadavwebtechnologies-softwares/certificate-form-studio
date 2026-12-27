@@ -13,14 +13,14 @@
       "page": 2,
       "rect": [
         0.285,
-        0.157,
+        0.249,
         0.235,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "birth_district",
@@ -30,14 +30,14 @@
       "page": 2,
       "rect": [
         0.285,
-        0.194,
+        0.301,
         0.235,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "birth_sub_division",
@@ -47,14 +47,14 @@
       "page": 2,
       "rect": [
         0.345,
-        0.231,
+        0.352,
         0.235,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "birth_circle_office",
@@ -64,14 +64,14 @@
       "page": 2,
       "rect": [
         0.345,
-        0.267,
+        0.405,
         0.235,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "birth_village_town",
@@ -81,14 +81,14 @@
       "page": 2,
       "rect": [
         0.345,
-        0.303,
+        0.458,
         0.235,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "birth_pin_code",
@@ -98,14 +98,14 @@
       "page": 2,
       "rect": [
         0.345,
-        0.339,
+        0.512,
         0.235,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "page1_applicant_signature",
@@ -128,14 +128,14 @@
       "page": 1,
       "rect": [
         0.525,
-        0.315,
+        0.35,
         0.32,
         0.024
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "applicant_mobile",
@@ -145,14 +145,14 @@
       "page": 1,
       "rect": [
         0.525,
-        0.351,
+        0.389,
         0.32,
         0.024
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "relation_with_newborn",
@@ -172,43 +172,43 @@
       "anchors": {
         "Brother": {
           "x": 0.545,
-          "y": 0.384,
+          "y": 0.428,
           "w": 0.03,
           "h": 0.018
         },
         "Sister": {
           "x": 0.651,
-          "y": 0.384,
+          "y": 0.428,
           "w": 0.03,
           "h": 0.018
         },
         "Son": {
           "x": 0.757,
-          "y": 0.384,
+          "y": 0.428,
           "w": 0.03,
           "h": 0.018
         },
         "Daughter": {
           "x": 0.269,
-          "y": 0.406,
+          "y": 0.45,
           "w": 0.03,
           "h": 0.018
         },
         "Wife": {
           "x": 0.417,
-          "y": 0.406,
+          "y": 0.45,
           "w": 0.03,
           "h": 0.018
         },
         "Husband": {
           "x": 0.555,
-          "y": 0.406,
+          "y": 0.45,
           "w": 0.03,
           "h": 0.018
         },
         "Other": {
           "x": 0.716,
-          "y": 0.406,
+          "y": 0.45,
           "w": 0.03,
           "h": 0.018
         }
@@ -222,14 +222,14 @@
       "page": 1,
       "rect": [
         0.55,
-        0.431,
+        0.483,
         0.28,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 18,
-      "minFontSize": 10,
-      "maxFontSize": 21
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "newborn_name",
@@ -239,14 +239,14 @@
       "page": 1,
       "rect": [
         0.42,
-        0.477,
+        0.535,
         0.39,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "newborn_dob",
@@ -256,14 +256,14 @@
       "page": 1,
       "rect": [
         0.42,
-        0.504,
+        0.562,
         0.34,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "newborn_gender",
@@ -278,13 +278,13 @@
       "anchors": {
         "Male": {
           "x": 0.588,
-          "y": 0.539,
+          "y": 0.603,
           "w": 0.03,
           "h": 0.018
         },
         "Female": {
           "x": 0.716,
-          "y": 0.539,
+          "y": 0.603,
           "w": 0.03,
           "h": 0.018
         }
@@ -298,14 +298,14 @@
       "page": 1,
       "rect": [
         0.525,
-        0.558,
+        0.634,
         0.32,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "mother_name",
@@ -315,14 +315,14 @@
       "page": 1,
       "rect": [
         0.525,
-        0.585,
+        0.663,
         0.32,
         0.022
       ],
-      "baseline": 0.72,
-      "fontSize": 19,
-      "minFontSize": 10,
-      "maxFontSize": 22
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "place_of_birth",
@@ -338,19 +338,19 @@
       "anchors": {
         "Hospital": {
           "x": 0.366,
-          "y": 0.645,
+          "y": 0.704,
           "w": 0.03,
           "h": 0.018
         },
         "House": {
           "x": 0.518,
-          "y": 0.645,
+          "y": 0.704,
           "w": 0.03,
           "h": 0.018
         },
         "Other": {
           "x": 0.699,
-          "y": 0.645,
+          "y": 0.704,
           "w": 0.03,
           "h": 0.018
         }
@@ -364,14 +364,14 @@
       "page": 1,
       "rect": [
         0.585,
-        0.672,
+        0.737,
         0.23,
         0.021
       ],
-      "baseline": 0.72,
-      "fontSize": 18,
-      "minFontSize": 10,
-      "maxFontSize": 21
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "birth_home_hospital_address",
@@ -381,14 +381,14 @@
       "page": 1,
       "rect": [
         0.585,
-        0.698,
+        0.764,
         0.23,
         0.021
       ],
-      "baseline": 0.72,
-      "fontSize": 18,
-      "minFontSize": 10,
-      "maxFontSize": 21
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "other_birth_place",
@@ -398,14 +398,14 @@
       "page": 1,
       "rect": [
         0.585,
-        0.724,
+        0.793,
         0.23,
         0.021
       ],
-      "baseline": 0.72,
-      "fontSize": 18,
-      "minFontSize": 10,
-      "maxFontSize": 21
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "reason_for_delay",
@@ -415,14 +415,14 @@
       "page": 1,
       "rect": [
         0.585,
-        0.75,
+        0.824,
         0.23,
         0.021
       ],
-      "baseline": 0.72,
-      "fontSize": 18,
-      "minFontSize": 10,
-      "maxFontSize": 21
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 26
     },
     {
       "id": "page2_applicant_signature",
@@ -437,5 +437,6 @@
         0.055
       ]
     }
-  ]
+  ],
+  "layoutRevision": 2
 }
