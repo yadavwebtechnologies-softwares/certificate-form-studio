@@ -2,9 +2,11 @@
   'use strict';
 
   const ROOT = 'assets/certificates/';
+  const DEFAULT_SINGLE_LINE_BASELINE = 0.72;
+  const DEFAULT_MULTILINE_BASELINE = 0.55;
+  const MIN_FONT_SIZE = 10;
 
-  // Only certificates whose original page images are currently uploaded.
-  // Add a new entry here when its image pages and fields.json are ready.
+  // Only certificates with uploaded page images and field configurations are active.
   const CERTIFICATES = [
     {
       id: 'caste-certificate',
@@ -66,6 +68,14 @@
     }[ch]));
   }
 
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function isFiniteNumber(value) {
+    return typeof value === 'number' && Number.isFinite(value);
+  }
+
   // -------------------- PIN gate --------------------
   el('pin-form').addEventListener('submit', (event) => {
     event.preventDefault();
@@ -120,12 +130,12 @@
 
     try {
       const [configResponse, ...imageResponses] = await Promise.all([
-        fetch(`${ROOT}${cert.folder}/fields.json`),
+        fetch(`${ROOT}${cert.folder}/fields.json`, { cache: 'no-cache' }),
         ...cert.imageFiles.map((filename) => loadImage(`${ROOT}${cert.folder}/${filename}`))
       ]);
 
       if (!configResponse.ok) {
-        throw new Error(`Could not load ${cert.title} field configuration.`);
+        throw new Error(`Could not load ${cert.title} field configuration (HTTP ${configResponse.status}).`);
       }
 
       const config = await configResponse.json();
@@ -145,8 +155,9 @@
       state.page = 1;
       state.layoutMode = false;
       state.selectedTarget = null;
-      applySavedLayout();
+      state.drag = null;
 
+      applySavedLayout();
       setText('workspace-title', cert.title);
       setText('workspace-code', `${cert.id.toUpperCase().replaceAll('-', ' ')} • ${cert.pages} PAGES`);
       setText('workspace-description', cert.description);
@@ -154,7 +165,6 @@
       el('workspace').classList.remove('hidden');
       el('layout-toolbar').classList.add('hidden');
       el('layout-toggle').textContent = 'Adjust placement';
-
       renderFields();
       renderPageTabs();
       drawPreview();
@@ -179,6 +189,7 @@
     el('dashboard').classList.remove('hidden');
     state.certificate = null;
     state.config = null;
+    state.images = {};
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
@@ -299,7 +310,7 @@
     drawPreview();
   });
 
-  // -------------------- Preview rendering --------------------
+  // -------------------- Text formatting & preview rendering --------------------
   function displayValue(field) {
     let value = '';
     if (field.type === 'derived') value = state.values[field.derivedFrom] || '';
@@ -400,47 +411,107 @@
     }
 
     const text = displayValue(field);
-    if (text && field.rect) drawTextFit(context, text, field.rect, width, height, ink, field.type === 'textarea');
+    if (text && field.rect) {
+      drawTextFit(context, text, field.rect, width, height, ink, field.type === 'textarea', field);
+    }
     if (state.layoutMode && field.rect) drawRectGuide(context, field.rect, width, height, field.label);
   }
 
-  function drawTextFit(context, text, rect, width, height, color, multiline) {
+  // Returns a saved, field-specific baseline ratio. If no baseline has been
+  // calibrated yet, return null so the existing centered placement is preserved.
+  function getFieldBaseline(field, multiline) {
+    const value = Number(field.baseline);
+    if (field.baseline !== undefined && field.baseline !== null && Number.isFinite(value)) {
+      return clamp(value, 0.08, 0.96);
+    }
+    return null;
+  }
+
+  function getFontMetrics(context, text) {
+    const metrics = context.measureText(text || 'Mg');
+    const ascent = Number.isFinite(metrics.actualBoundingBoxAscent) ? metrics.actualBoundingBoxAscent : context.font.match(/([\d.]+)px/)?.[1] * 0.78 || 12;
+    const descent = Number.isFinite(metrics.actualBoundingBoxDescent) ? metrics.actualBoundingBoxDescent : context.font.match(/([\d.]+)px/)?.[1] * 0.22 || 4;
+    return { ascent, descent };
+  }
+
+  function drawTextFit(context, text, rect, width, height, color, multiline, field = {}) {
     const x = rect[0] * width;
     const y = rect[1] * height;
     const w = rect[2] * width;
     const h = rect[3] * height;
-    const fontStack = window.APP_CONFIG?.handwritingFont || '"Comic Sans MS", cursive';
-    let fontSize = Math.max(13, Math.min(38, h * (multiline ? 0.48 : 0.62)));
+    if (w <= 2 || h <= 2) return;
+
+    const fontStack = field.fontFamily || window.APP_CONFIG?.handwritingFont || '"Comic Sans MS", cursive';
+    const configuredSize = Number(field.fontSize);
+    const minimumSize = Math.max(8, Number(field.minFontSize) || MIN_FONT_SIZE);
+    const maximumSize = Math.max(minimumSize, Number(field.maxFontSize) || 38);
+    let fontSize = Number.isFinite(configuredSize) && configuredSize > 0
+      ? clamp(configuredSize, minimumSize, maximumSize)
+      : clamp(h * (multiline ? 0.48 : 0.62), minimumSize, maximumSize);
+
+    const innerWidth = Math.max(1, w - 4);
+    const lineHeightRatio = Number(field.lineHeight) > 0 ? Number(field.lineHeight) : 1.12;
+    let lines = multiline ? wrapLines(context, text, innerWidth, fontStack, fontSize) : [String(text)];
+    let lineHeight = fontSize * lineHeightRatio;
+    let maxLines = multiline
+      ? Math.max(1, Math.floor((h * 0.92) / lineHeight))
+      : 1;
+
+    // Reduce font size until the text fits the available width and number of lines.
+    while (fontSize > minimumSize && (
+      lines.some((line) => measure(context, line, fontStack, fontSize) > innerWidth) ||
+      (multiline && lines.length > maxLines)
+    )) {
+      fontSize = Math.max(minimumSize, fontSize - 0.5);
+      lines = multiline ? wrapLines(context, text, innerWidth, fontStack, fontSize) : [String(text)];
+      lineHeight = fontSize * lineHeightRatio;
+      maxLines = multiline ? Math.max(1, Math.floor((h * 0.92) / lineHeight)) : 1;
+    }
+
+    if (multiline && lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+    }
 
     context.save();
     context.fillStyle = color;
-    context.textBaseline = 'middle';
-    context.textAlign = 'left';
+    context.font = `${fontSize}px ${fontStack}`;
+    context.textAlign = field.textAlign === 'center' || field.textAlign === 'right' ? field.textAlign : 'left';
+    const customBaseline = getFieldBaseline(field, multiline);
+    context.textBaseline = customBaseline === null ? 'middle' : 'alphabetic';
     context.lineJoin = 'round';
 
-    let lines = multiline ? wrapLines(context, text, w - 4, fontStack, fontSize) : [text];
-    let maxLines = Math.max(1, Math.floor(h / (fontSize * 1.15)));
-    let visibleLines = lines.slice(0, maxLines);
+    const totalHeight = lines.length * lineHeight;
+    let firstBaseline;
 
-    while (visibleLines.some((line) => measure(context, line, fontStack, fontSize) > w - 4) && fontSize > 11) {
-      fontSize -= 1;
-      lines = multiline ? wrapLines(context, text, w - 4, fontStack, fontSize) : [text];
-      maxLines = Math.max(1, Math.floor(h / (fontSize * 1.15)));
-      visibleLines = lines.slice(0, maxLines);
+    if (customBaseline === null) {
+      // Backward-compatible default: keep the original centered rendering until
+      // the owner calibrates this particular field in Placement mode.
+      firstBaseline = y + Math.max(fontSize * 0.55, (h - totalHeight) / 2 + lineHeight / 2);
+    } else {
+      // Custom baseline is an independent percentage of this field's own box.
+      firstBaseline = y + h * customBaseline;
+      const firstMetrics = getFontMetrics(context, lines[0] || text);
+      const minBaseline = y + firstMetrics.ascent + 1;
+      const maxBaseline = y + h - firstMetrics.descent - 1;
+      if (maxBaseline >= minBaseline) firstBaseline = clamp(firstBaseline, minBaseline, maxBaseline);
+      else firstBaseline = y + h / 2;
     }
 
-    context.font = `${fontSize}px ${fontStack}`;
-    const lineHeight = fontSize * 1.12;
-    const totalHeight = visibleLines.length * lineHeight;
-    let baseline = y + Math.max(fontSize * 0.55, (h - totalHeight) / 2 + lineHeight / 2);
+    let drawX = x + 2;
+    if (context.textAlign === 'center') drawX = x + w / 2;
+    if (context.textAlign === 'right') drawX = x + w - 2;
 
-    visibleLines.forEach((line) => {
-      let fitted = line;
-      while (context.measureText(fitted).width > w - 4 && fitted.length > 1) {
-        fitted = fitted.slice(0, -1);
+    lines.forEach((line, index) => {
+      const baseline = firstBaseline + index * lineHeight;
+      const availableLineWidth = innerWidth;
+      const measuredWidth = context.measureText(line).width;
+
+      if (measuredWidth > availableLineWidth && !multiline) {
+        // Use Canvas's maxWidth fitting instead of deleting the end of a person's name.
+        context.fillText(line, drawX, baseline, availableLineWidth);
+      } else {
+        context.fillText(line, drawX, baseline);
       }
-      context.fillText(fitted, x + 2, baseline);
-      baseline += lineHeight;
     });
 
     context.restore();
@@ -457,21 +528,29 @@
   function wrapLines(context, text, maxWidth, fontStack, size) {
     context.save();
     context.font = `${size}px ${fontStack}`;
-    const words = String(text).split(/\s+/);
+    const paragraphs = String(text).split(/\r?\n/);
     const lines = [];
-    let line = '';
 
-    words.forEach((word) => {
-      const candidate = line ? `${line} ${word}` : word;
-      if (context.measureText(candidate).width > maxWidth && line) {
-        lines.push(line);
-        line = word;
-      } else {
-        line = candidate;
+    paragraphs.forEach((paragraph) => {
+      const words = paragraph.split(/\s+/).filter(Boolean);
+      if (!words.length) {
+        lines.push('');
+        return;
       }
+
+      let line = '';
+      words.forEach((word) => {
+        const candidate = line ? `${line} ${word}` : word;
+        if (context.measureText(candidate).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = candidate;
+        }
+      });
+      if (line) lines.push(line);
     });
 
-    if (line) lines.push(line);
     context.restore();
     return lines;
   }
@@ -482,7 +561,6 @@
     const y = rect.y * height;
     const w = rect.w * width;
     const h = rect.h * height;
-
     context.save();
     context.strokeStyle = color;
     context.fillStyle = color;
@@ -676,8 +754,8 @@
       w = Math.max(0.012, Math.min(0.95, w + dx));
       h = Math.max(0.012, Math.min(0.25, h + dy));
     } else {
-      x = Math.max(0, Math.min(0.99 - w, x + dx));
-      y = Math.max(0, Math.min(0.99 - h, y + dy));
+      x = clamp(x + dx, 0, 0.99 - w);
+      y = clamp(y + dy, 0, 0.99 - h);
     }
 
     setTargetRect(state.drag, x, y, w, h);
@@ -695,9 +773,13 @@
     else field.anchors[target.anchorName] = { x, y, w, h };
   }
 
-  function getSelectedRect() {
+  function getSelectedField() {
     if (!state.selectedTarget) return null;
-    const field = state.config.fields.find((item) => item.id === state.selectedTarget.fieldId);
+    return state.config.fields.find((item) => item.id === state.selectedTarget.fieldId) || null;
+  }
+
+  function getSelectedRect() {
+    const field = getSelectedField();
     if (!field) return null;
     if (state.selectedTarget.kind === 'rect') return field.rect;
     const anchor = field.anchors?.[state.selectedTarget.anchorName];
@@ -713,30 +795,57 @@
       return;
     }
 
-    const field = state.config.fields.find((item) => item.id === target.fieldId);
+    const field = getSelectedField();
     const rect = getSelectedRect();
     if (!field || !rect) {
       panel.classList.add('hidden');
+      panel.innerHTML = '';
       return;
     }
 
     panel.classList.remove('hidden');
+    const isTextField = target.kind === 'rect' && !['choice', 'checkbox', 'signature'].includes(field.type);
+    const baselineValue = getFieldBaseline(field, field.type === 'textarea') ??
+      (field.type === 'textarea' ? DEFAULT_MULTILINE_BASELINE : DEFAULT_SINGLE_LINE_BASELINE);
+
     panel.innerHTML = `
       <strong>Selected: ${escapeHtml(target.kind === 'anchor' ? `${field.label} — ${target.anchorName}` : field.label)}</strong>
-      <div class="position-inputs">${['X', 'Y', 'W', 'H'].map((label, index) => `
-        <label>${label}<input type="number" min="0" max="1" step="0.001" data-position="${index}" value="${rect[index].toFixed(3)}"></label>
-      `).join('')}</div>
-      <span class="help-text">Coordinates are normalized from 0 to 1. Drag the selected outline on the page to adjust.</span>`;
+      <div class="position-inputs">
+        ${['X', 'Y', 'W', 'H'].map((label, index) => `
+          <label>${label}<input type="number" min="0" max="1" step="0.001" data-position="${index}" value="${rect[index].toFixed(3)}"></label>
+        `).join('')}
+      </div>
+      ${isTextField ? `
+        <div class="position-inputs baseline-control-row">
+          <label>Text baseline (% of field box)
+            <input type="number" min="8" max="96" step="1" data-baseline value="${Math.round(baselineValue * 100)}">
+          </label>
+        </div>
+        <span class="help-text">Baseline controls the actual writing-line level. Increase it to move the text lower; decrease it to move text higher. This setting affects only this field.</span>
+      ` : ''}
+      <span class="help-text">X, Y, W and H use normalized coordinates from 0 to 1. Drag the selected outline to adjust the field area.</span>`;
 
     panel.querySelectorAll('[data-position]').forEach((input) => {
       input.addEventListener('change', () => {
         const current = getSelectedRect();
         const next = current.slice();
-        next[Number(input.dataset.position)] = Math.max(0, Math.min(1, Number(input.value)));
+        next[Number(input.dataset.position)] = clamp(Number(input.value), 0, 1);
         setTargetRect(target, next[0], next[1], next[2], next[3]);
         drawPreview();
       });
     });
+
+    const baselineInput = panel.querySelector('[data-baseline]');
+    if (baselineInput) {
+      const updateBaseline = () => {
+        const selectedField = getSelectedField();
+        if (!selectedField) return;
+        selectedField.baseline = clamp(Number(baselineInput.value) / 100, 0.08, 0.96);
+        drawPreview();
+      };
+      baselineInput.addEventListener('input', updateBaseline);
+      baselineInput.addEventListener('change', updateBaseline);
+    }
   }
 
   function applySavedLayout() {
@@ -749,6 +858,7 @@
         if (!position) return;
         if (position.rect) field.rect = position.rect;
         if (position.anchors) field.anchors = position.anchors;
+        if (isFiniteNumber(position.baseline)) field.baseline = position.baseline;
       });
     } catch (error) {
       console.warn('Saved layout could not be loaded.', error);
@@ -761,6 +871,7 @@
       const item = {};
       if (field.rect) item.rect = field.rect;
       if (field.anchors) item.anchors = field.anchors;
+      if (isFiniteNumber(field.baseline)) item.baseline = field.baseline;
       if (Object.keys(item).length) output[field.id] = item;
     });
     return output;
@@ -768,7 +879,7 @@
 
   el('save-layout').addEventListener('click', () => {
     localStorage.setItem(`cfs-layout-${state.certificate.id}`, JSON.stringify(layoutPayload()));
-    alert('Placement settings saved in this browser. Download fields.json and replace the certificate folder config in GitHub to publish these positions for all visitors.');
+    alert('Placement settings saved in this browser. Use Download fields.json to export the updated field positions and baselines for GitHub.');
   });
 
   el('download-config').addEventListener('click', () => {
@@ -820,7 +931,6 @@
   }
 
   let signing = false;
-
   function signaturePoint(event) {
     const bounds = signaturePad.getBoundingClientRect();
     return {
@@ -847,7 +957,6 @@
 
   signaturePad.addEventListener('pointerup', () => { signing = false; });
   signaturePad.addEventListener('pointercancel', () => { signing = false; });
-
   el('clear-signature').addEventListener('click', clearSignaturePad);
   el('close-signature').addEventListener('click', () => el('signature-modal').classList.add('hidden'));
   el('signature-modal').addEventListener('click', (event) => {
@@ -857,6 +966,11 @@
   el('signature-upload').addEventListener('change', (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('Please select an image file for the actual applicant signature.');
+      event.target.value = '';
+      return;
+    }
 
     const reader = new FileReader();
     reader.onload = () => {
@@ -865,10 +979,10 @@
       const image = new Image();
       image.onload = () => {
         const scale = Math.min(signaturePad.width / image.width, signaturePad.height / image.height);
-        const width = image.width * scale;
-        const height = image.height * scale;
+        const imageWidth = image.width * scale;
+        const imageHeight = image.height * scale;
         sigCtx.clearRect(0, 0, signaturePad.width, signaturePad.height);
-        sigCtx.drawImage(image, (signaturePad.width - width) / 2, (signaturePad.height - height) / 2, width, height);
+        sigCtx.drawImage(image, (signaturePad.width - imageWidth) / 2, (signaturePad.height - imageHeight) / 2, imageWidth, imageHeight);
         state.signaturePadDirty = true;
       };
       image.src = reader.result;
