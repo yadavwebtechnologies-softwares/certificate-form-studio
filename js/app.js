@@ -5,6 +5,7 @@
   const DEFAULT_SINGLE_LINE_BASELINE = 0.72;
   const DEFAULT_MULTILINE_BASELINE = 0.55;
   const MIN_FONT_SIZE = 10;
+  const el = (id) => document.getElementById(id);
 
   // Repository catalogue is separate from the browser's allotted list.
   const REPOSITORY_CERTIFICATES = [
@@ -128,7 +129,6 @@
     el('dashboard').classList.remove('hidden');
   });
 
-  const el = (id) => document.getElementById(id);
   const state = {
     certificate: null,
     config: null,
