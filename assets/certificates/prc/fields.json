@@ -1,5 +1,3 @@
-
-
 {
   "certificateId": "prc-higher-education",
   "title": "Permanent Residence Certificate for Higher Education",
@@ -13,7 +11,12 @@
       "section": "Applicant Details",
       "type": "text",
       "page": 1,
-      "rect": [0.320, 0.315, 0.235, 0.023]
+      "rect": [
+        0.478,
+        0.315,
+        0.305,
+        0.023
+      ]
     },
     {
       "id": "date_of_birth",
@@ -22,7 +25,12 @@
       "type": "date",
       "format": "dd/mm/yyyy",
       "page": 1,
-      "rect": [0.320, 0.340, 0.235, 0.023]
+      "rect": [
+        0.478,
+        0.34,
+        0.305,
+        0.023
+      ]
     },
     {
       "id": "mobile_number",
@@ -30,7 +38,12 @@
       "section": "Applicant Details",
       "type": "number",
       "page": 1,
-      "rect": [0.320, 0.365, 0.235, 0.023]
+      "rect": [
+        0.478,
+        0.365,
+        0.305,
+        0.023
+      ]
     },
     {
       "id": "passport_number",
@@ -38,7 +51,12 @@
       "section": "Applicant Details",
       "type": "text",
       "page": 1,
-      "rect": [0.320, 0.390, 0.235, 0.023]
+      "rect": [
+        0.478,
+        0.39,
+        0.305,
+        0.023
+      ]
     },
     {
       "id": "father_name",
@@ -46,7 +64,12 @@
       "section": "Family Details",
       "type": "text",
       "page": 1,
-      "rect": [0.320, 0.415, 0.235, 0.023]
+      "rect": [
+        0.478,
+        0.415,
+        0.305,
+        0.023
+      ]
     },
     {
       "id": "mother_name",
@@ -54,7 +77,12 @@
       "section": "Family Details",
       "type": "text",
       "page": 1,
-      "rect": [0.320, 0.440, 0.235, 0.023]
+      "rect": [
+        0.478,
+        0.44,
+        0.305,
+        0.023
+      ]
     },
     {
       "id": "spouse_name",
@@ -62,7 +90,12 @@
       "section": "Family Details",
       "type": "text",
       "page": 1,
-      "rect": [0.320, 0.465, 0.235, 0.023]
+      "rect": [
+        0.478,
+        0.465,
+        0.305,
+        0.023
+      ]
     },
     {
       "id": "country",
@@ -70,7 +103,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.535, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.535,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "state",
@@ -78,7 +116,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.568, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.568,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "district",
@@ -86,7 +129,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.600, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.6,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "subdivision",
@@ -94,7 +142,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.632, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.632,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "revenue_circle",
@@ -102,7 +155,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.665, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.665,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "village_town",
@@ -110,7 +168,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.697, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.697,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "post_office",
@@ -118,7 +181,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.729, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.729,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "mouza",
@@ -126,7 +194,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.762, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.762,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "police_station",
@@ -134,7 +207,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.794, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.794,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "house_number",
@@ -142,7 +220,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.827, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.827,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "pin_code",
@@ -150,7 +233,12 @@
       "section": "Permanent Address",
       "type": "number",
       "page": 1,
-      "rect": [0.240, 0.859, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.859,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "police_station_code",
@@ -158,7 +246,12 @@
       "section": "Permanent Address",
       "type": "text",
       "page": 1,
-      "rect": [0.240, 0.892, 0.165, 0.022]
+      "rect": [
+        0.36,
+        0.892,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "duration_years",
@@ -166,7 +259,12 @@
       "section": "Permanent Address",
       "type": "number",
       "page": 1,
-      "rect": [0.235, 0.925, 0.055, 0.022]
+      "rect": [
+        0.235,
+        0.925,
+        0.055,
+        0.022
+      ]
     },
     {
       "id": "duration_months",
@@ -174,7 +272,12 @@
       "section": "Permanent Address",
       "type": "number",
       "page": 1,
-      "rect": [0.345, 0.925, 0.060, 0.022]
+      "rect": [
+        0.345,
+        0.925,
+        0.06,
+        0.022
+      ]
     },
     {
       "id": "resAddressMode",
@@ -188,16 +291,16 @@
       ],
       "anchors": {
         "Same as above": {
-          "x": 0.570,
+          "x": 0.57,
           "y": 0.085,
           "w": 0.025,
-          "h": 0.020
+          "h": 0.02
         },
         "Not Same": {
           "x": 0.815,
           "y": 0.085,
           "w": 0.025,
-          "h": 0.020
+          "h": 0.02
         }
       }
     },
@@ -212,7 +315,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.128, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.128,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_state",
@@ -225,7 +333,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.160, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.16,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_district",
@@ -238,7 +351,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.192, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.192,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_subdivision",
@@ -251,7 +369,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.224, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.224,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_revenue_circle",
@@ -264,7 +387,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.256, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.256,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_village_town",
@@ -277,7 +405,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.288, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.288,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_post_office",
@@ -290,7 +423,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.320, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.32,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_mouza",
@@ -303,7 +441,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.352, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.352,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_police_station",
@@ -316,7 +459,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.384, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.384,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_house_number",
@@ -329,7 +477,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.416, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.416,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_pin_code",
@@ -342,7 +495,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.448, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.448,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_police_station_code",
@@ -355,7 +513,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.480, 0.180, 0.022]
+      "rect": [
+        0.23,
+        0.48,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "res_duration_years",
@@ -368,7 +531,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.230, 0.512, 0.070, 0.022]
+      "rect": [
+        0.23,
+        0.512,
+        0.07,
+        0.022
+      ]
     },
     {
       "id": "res_duration_months",
@@ -381,7 +549,12 @@
         "field": "resAddressMode",
         "equals": "Not Same"
       },
-      "rect": [0.340, 0.512, 0.070, 0.022]
+      "rect": [
+        0.34,
+        0.512,
+        0.07,
+        0.022
+      ]
     },
     {
       "id": "institution_name",
@@ -389,7 +562,12 @@
       "section": "PRC Related Information",
       "type": "text",
       "page": 2,
-      "rect": [0.730, 0.735, 0.180, 0.022]
+      "rect": [
+        0.73,
+        0.735,
+        0.18,
+        0.022
+      ]
     },
     {
       "id": "criminal_record",
@@ -404,15 +582,15 @@
       "anchors": {
         "Yes": {
           "x": 0.595,
-          "y": 0.780,
+          "y": 0.78,
           "w": 0.035,
-          "h": 0.020
+          "h": 0.02
         },
         "No": {
           "x": 0.705,
-          "y": 0.780,
+          "y": 0.78,
           "w": 0.035,
-          "h": 0.020
+          "h": 0.02
         }
       }
     },
@@ -422,7 +600,12 @@
       "section": "Signature",
       "type": "signature",
       "page": 2,
-      "rect": [0.690, 0.905, 0.180, 0.045]
+      "rect": [
+        0.69,
+        0.905,
+        0.18,
+        0.045
+      ]
     },
     {
       "id": "supporting_document_user_form",
@@ -432,7 +615,7 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
+          "x": 0.15,
           "y": 0.125,
           "w": 0.018,
           "h": 0.018
@@ -447,7 +630,7 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
+          "x": 0.15,
           "y": 0.145,
           "w": 0.018,
           "h": 0.018
@@ -462,8 +645,8 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
-          "y": 0.180,
+          "x": 0.15,
+          "y": 0.18,
           "w": 0.018,
           "h": 0.018
         }
@@ -477,8 +660,8 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
-          "y": 0.230,
+          "x": 0.15,
+          "y": 0.23,
           "w": 0.018,
           "h": 0.018
         }
@@ -492,7 +675,7 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
+          "x": 0.15,
           "y": 0.285,
           "w": 0.018,
           "h": 0.018
@@ -507,8 +690,8 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
-          "y": 0.310,
+          "x": 0.15,
+          "y": 0.31,
           "w": 0.018,
           "h": 0.018
         }
@@ -522,7 +705,7 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
+          "x": 0.15,
           "y": 0.365,
           "w": 0.018,
           "h": 0.018
@@ -537,8 +720,8 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
-          "y": 0.430,
+          "x": 0.15,
+          "y": 0.43,
           "w": 0.018,
           "h": 0.018
         }
@@ -552,7 +735,7 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
+          "x": 0.15,
           "y": 0.505,
           "w": 0.018,
           "h": 0.018
@@ -567,7 +750,7 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
+          "x": 0.15,
           "y": 0.555,
           "w": 0.018,
           "h": 0.018
@@ -582,7 +765,7 @@
       "page": 3,
       "anchors": {
         "checked": {
-          "x": 0.150,
+          "x": 0.15,
           "y": 0.605,
           "w": 0.018,
           "h": 0.018
@@ -595,7 +778,13 @@
       "section": "Signature",
       "type": "signature",
       "page": 3,
-      "rect": [0.690, 0.905, 0.180, 0.045]
+      "rect": [
+        0.69,
+        0.905,
+        0.18,
+        0.045
+      ]
     }
-  ]
+  ],
+  "layoutRevision": 2
 }
