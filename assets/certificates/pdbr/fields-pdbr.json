@@ -1,0 +1,441 @@
+{
+  "certificateId": "delayed-birth-certificate",
+  "title": "Delayed Birth Certificate",
+  "pageCount": 2,
+  "coordinateSystem": "normalized-0-to-1",
+  "notes": "Dedicated field map for the supplied two-page Delayed Birth Certificate form. Page 1 is the supplied New Born Address / Supporting Documents sheet (pdbr1.jpg). Page 2 is the supplied District Administration Applicant / New Born Details sheet (pdbr2.jpg). Coordinates are initial visual calibrations based on the supplied page images; verify in live preview and adjust using the app's placement tool. Supporting-document descriptions are printed on the original form and are intentionally not editable overlay fields.",
+  "fields": [
+    {
+      "id": "birth_state",
+      "label": "State",
+      "section": "New Born Address (Place of Birth)",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.285,
+        0.157,
+        0.235,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "birth_district",
+      "label": "District",
+      "section": "New Born Address (Place of Birth)",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.285,
+        0.194,
+        0.235,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "birth_sub_division",
+      "label": "Sub-Division",
+      "section": "New Born Address (Place of Birth)",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.345,
+        0.231,
+        0.235,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "birth_circle_office",
+      "label": "Circle Office",
+      "section": "New Born Address (Place of Birth)",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.345,
+        0.267,
+        0.235,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "birth_village_town",
+      "label": "Village / Town",
+      "section": "New Born Address (Place of Birth)",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.345,
+        0.303,
+        0.235,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "birth_pin_code",
+      "label": "PIN Code",
+      "section": "New Born Address (Place of Birth)",
+      "type": "number",
+      "page": 1,
+      "rect": [
+        0.345,
+        0.339,
+        0.235,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "page1_applicant_signature",
+      "label": "Signature of the applicant",
+      "section": "Signature",
+      "type": "signature",
+      "page": 1,
+      "rect": [
+        0.635,
+        0.638,
+        0.22,
+        0.055
+      ]
+    },
+    {
+      "id": "applicant_name",
+      "label": "Applicant's Name",
+      "section": "Applicant's Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.525,
+        0.315,
+        0.32,
+        0.024
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "applicant_mobile",
+      "label": "Mobile Number",
+      "section": "Applicant's Details",
+      "type": "number",
+      "page": 2,
+      "rect": [
+        0.525,
+        0.351,
+        0.32,
+        0.024
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "relation_with_newborn",
+      "label": "Relation with New Born",
+      "section": "Applicant's Details",
+      "type": "choice",
+      "page": 2,
+      "options": [
+        "Brother",
+        "Sister",
+        "Son",
+        "Daughter",
+        "Wife",
+        "Husband",
+        "Other"
+      ],
+      "anchors": {
+        "Brother": {
+          "x": 0.545,
+          "y": 0.384,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "Sister": {
+          "x": 0.651,
+          "y": 0.384,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "Son": {
+          "x": 0.757,
+          "y": 0.384,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "Daughter": {
+          "x": 0.269,
+          "y": 0.406,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "Wife": {
+          "x": 0.417,
+          "y": 0.406,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "Husband": {
+          "x": 0.555,
+          "y": 0.406,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "Other": {
+          "x": 0.716,
+          "y": 0.406,
+          "w": 0.03,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "other_relation",
+      "label": "Enter Other Relation (if any)",
+      "section": "Applicant's Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.55,
+        0.431,
+        0.28,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 18,
+      "minFontSize": 10,
+      "maxFontSize": 21
+    },
+    {
+      "id": "newborn_name",
+      "label": "Name of the New Born",
+      "section": "New Born Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.42,
+        0.477,
+        0.39,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "newborn_dob",
+      "label": "Date of Birth (dd/mm/yyyy)",
+      "section": "New Born Details",
+      "type": "date",
+      "page": 2,
+      "rect": [
+        0.42,
+        0.504,
+        0.34,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "newborn_gender",
+      "label": "Gender of the New Born",
+      "section": "New Born Details",
+      "type": "choice",
+      "page": 2,
+      "options": [
+        "Male",
+        "Female"
+      ],
+      "anchors": {
+        "Male": {
+          "x": 0.588,
+          "y": 0.539,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "Female": {
+          "x": 0.716,
+          "y": 0.539,
+          "w": 0.03,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "father_name",
+      "label": "Father's Name",
+      "section": "New Born Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.525,
+        0.558,
+        0.32,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "mother_name",
+      "label": "Mother's Name",
+      "section": "New Born Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.525,
+        0.585,
+        0.32,
+        0.022
+      ],
+      "baseline": 0.72,
+      "fontSize": 19,
+      "minFontSize": 10,
+      "maxFontSize": 22
+    },
+    {
+      "id": "place_of_birth",
+      "label": "Place of Birth",
+      "section": "New Born Details",
+      "type": "choice",
+      "page": 2,
+      "options": [
+        "Hospital",
+        "House",
+        "Other"
+      ],
+      "anchors": {
+        "Hospital": {
+          "x": 0.366,
+          "y": 0.645,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "House": {
+          "x": 0.518,
+          "y": 0.645,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "Other": {
+          "x": 0.699,
+          "y": 0.645,
+          "w": 0.03,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "hospital_name",
+      "label": "Name of Hospital",
+      "section": "New Born Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.585,
+        0.672,
+        0.23,
+        0.021
+      ],
+      "baseline": 0.72,
+      "fontSize": 18,
+      "minFontSize": 10,
+      "maxFontSize": 21
+    },
+    {
+      "id": "birth_home_hospital_address",
+      "label": "Address of Home / Hospital",
+      "section": "New Born Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.585,
+        0.698,
+        0.23,
+        0.021
+      ],
+      "baseline": 0.72,
+      "fontSize": 18,
+      "minFontSize": 10,
+      "maxFontSize": 21
+    },
+    {
+      "id": "other_birth_place",
+      "label": "Other Place of Birth (if any)",
+      "section": "New Born Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.585,
+        0.724,
+        0.23,
+        0.021
+      ],
+      "baseline": 0.72,
+      "fontSize": 18,
+      "minFontSize": 10,
+      "maxFontSize": 21
+    },
+    {
+      "id": "reason_for_delay",
+      "label": "Reason for Being Late",
+      "section": "New Born Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.585,
+        0.75,
+        0.23,
+        0.021
+      ],
+      "baseline": 0.72,
+      "fontSize": 18,
+      "minFontSize": 10,
+      "maxFontSize": 21
+    },
+    {
+      "id": "page2_applicant_signature",
+      "label": "Signature of the applicant",
+      "section": "Signature",
+      "type": "signature",
+      "page": 2,
+      "rect": [
+        0.635,
+        0.788,
+        0.22,
+        0.055
+      ]
+    }
+  ]
+}
