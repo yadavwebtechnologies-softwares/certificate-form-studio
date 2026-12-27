@@ -3,23 +3,13 @@
    High-resolution PNG export using the shared renderer.
    Imports from ./config.js, ./renderer.js, ./fonts.js only.
 
-   Factory:
-     createExporter({
-       getExportContext(pageIndex) -> {
-         certificate, page, backgroundURL,
-         fields: [{ field, value, overrides }],
-         globalHandwriting, filenameBase?
-       },
-       onProgress({ message, tone }),
-       scale?
-     }) -> { exportPage(pageIndex), exportAllPages() }
-
-   Guarantees:
-     - Fonts are loaded before drawing.
-     - Background image is loaded before drawing (else throws).
-     - Off-screen canvas: never flashes on screen.
-     - Blob download with anchor cleanup.
-     - Sequential export for multi-page, small inter-page delay.
+   v2 (multi-page fix):
+     - Each page export is fully self-contained.
+     - Background image loaded per page before rendering.
+     - Font loading awaited once at the start of exportAllPages.
+     - Per-page errors do not abort the entire batch.
+     - Export uses off-screen canvas (no visible flicker).
+     - Sequential downloads with small pause between pages.
    ============================================================= */
 
 import { APP, computeExportScale } from "./config.js";
@@ -41,7 +31,13 @@ function sanitizeFilename(name) {
 function canvasToBlob(canvas) {
   return new Promise((resolve) => {
     try {
-      canvas.toBlob((blob) => resolve(blob), "image/png");
+      canvas.toBlob(
+        (blob) => {
+          if (blob) resolve(blob);
+          else resolve(null);
+        },
+        "image/png"
+      );
     } catch (err) {
       console.error("[export] canvas.toBlob failed:", err);
       resolve(null);
@@ -63,14 +59,13 @@ function downloadBlob(blob, filename) {
     console.error("[export] anchor.click failed:", err);
   }
   document.body.removeChild(anchor);
-  // Delay revocation so the browser can initiate the download.
   setTimeout(() => {
     try {
       URL.revokeObjectURL(url);
     } catch (_) {
       /* ignore */
     }
-  }, 2000);
+  }, 3000);
 }
 
 /* -------------------------------------------------------------
@@ -97,10 +92,11 @@ export function createExporter(options = {}) {
   }
 
   /* -------------------------------------------------------------
-     Single page export (core)
+     Single page export (self-contained)
      ------------------------------------------------------------- */
 
   async function exportSinglePage(pageIndex) {
+    /* ---- 1. Build context for THIS page ---- */
     let ctx;
     try {
       ctx = await getExportContext(pageIndex);
@@ -109,7 +105,7 @@ export function createExporter(options = {}) {
     }
 
     if (!ctx) {
-      throw new Error("No certificate or page is loaded.");
+      throw new Error(`Page ${pageIndex + 1} context is unavailable.`);
     }
 
     const {
@@ -122,34 +118,52 @@ export function createExporter(options = {}) {
     } = ctx;
 
     if (!page || !(page.width > 0) || !(page.height > 0)) {
-      throw new Error("Page has invalid dimensions.");
+      throw new Error(
+        `Page ${pageIndex + 1} has invalid dimensions.`
+      );
     }
 
-    /* ---- Fonts ready ---- */
+    /* ---- 2. Ensure fonts loaded (first time only, cached) ---- */
     const fontStatus = await ensureFontsLoaded();
-    if (fontStatus && fontStatus.unavailableFamilies && fontStatus.unavailableFamilies.length > 0) {
+    if (
+      fontStatus &&
+      fontStatus.unavailableFamilies &&
+      fontStatus.unavailableFamilies.length > 0
+    ) {
       console.warn(
-        "[export] Some fonts are unavailable and will fall back:",
+        "[export] Fonts unavailable, fallback will be used:",
         fontStatus.unavailableFamilies.join(", ")
       );
     }
 
-    /* ---- Background must be loaded (never export blank paper) ---- */
+    /* ---- 3. Load background image for THIS page ---- */
     if (backgroundURL) {
       const bg = await preloadImage(backgroundURL);
       if (!bg) {
         throw new Error(
-          `Background image failed to load: ${backgroundURL}. ` +
-            "Check your connection and that the image file exists."
+          `Background image failed to load for page ${pageIndex + 1}: ` +
+            `${backgroundURL}. ` +
+            "Check that the file exists at the configured path."
         );
       }
+    } else {
+      console.warn(
+        `[export] Page ${pageIndex + 1} has no backgroundURL — ` +
+          "rendering with blank background."
+      );
     }
 
-    /* ---- Compute export scale ---- */
-    const effectiveScale = computeExportScale(page.width, page.height, scale);
+    /* ---- 4. Compute export scale ---- */
+    const effectiveScale = computeExportScale(
+      page.width,
+      page.height,
+      scale
+    );
 
-    /* ---- Off-screen canvas render ---- */
+    /* ---- 5. Off-screen canvas render ---- */
     const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
 
     await renderPageToCanvas(canvas, {
       page,
@@ -161,23 +175,25 @@ export function createExporter(options = {}) {
       globalHandwriting,
     });
 
-    /* ---- Convert to PNG blob ---- */
+    /* ---- 6. Encode as PNG ---- */
     const blob = await canvasToBlob(canvas);
     if (!blob) {
       throw new Error(
-        "The browser could not encode the exported image. " +
+        "Browser could not encode the exported image. " +
           "Try a smaller export scale or a different browser."
       );
     }
 
-    /* ---- Filename ---- */
+    /* ---- 7. Build filename ---- */
     const baseName = filenameBase
       ? sanitizeFilename(filenameBase)
       : sanitizeFilename(
-          (certificate && (certificate.id || certificate.name)) || "certificate"
+          (certificate && (certificate.id || certificate.name)) ||
+            "certificate"
         );
     const filename = `${baseName}-page-${pageIndex + 1}.png`;
 
+    /* ---- 8. Download ---- */
     downloadBlob(blob, filename);
 
     return {
@@ -214,13 +230,20 @@ export function createExporter(options = {}) {
 
   async function exportAllPages() {
     try {
-      notify("Preparing export…", "busy");
+      notify("Preparing multi-page export…", "busy");
 
-      // Probe page count via page 0 context.
-      const probe = await getExportContext(0);
+      /* Probe page count from page 0 — must succeed, else abort. */
+      let probe;
+      try {
+        probe = await getExportContext(0);
+      } catch (err) {
+        throw new Error(`Could not read certificate: ${err.message}`);
+      }
+
       if (!probe) {
         throw new Error("No certificate is loaded.");
       }
+
       const totalPages =
         probe.certificate && Array.isArray(probe.certificate.pages)
           ? probe.certificate.pages.length
@@ -230,55 +253,73 @@ export function createExporter(options = {}) {
         throw new Error("This certificate has no pages.");
       }
 
+      /* Pre-load fonts once for the whole batch. */
+      await ensureFontsLoaded();
+
       const results = [];
+
       for (let i = 0; i < totalPages; i++) {
         notify(`Exporting page ${i + 1} of ${totalPages}…`, "busy");
+
         try {
           const r = await exportSinglePage(i);
-          results.push({ pageIndex: i, ...r });
+          results.push({ pageIndex: i, ok: true, ...r });
         } catch (pageErr) {
-          console.error(`[export] Page ${i + 1} failed:`, pageErr);
-          results.push({ pageIndex: i, error: pageErr.message });
+          console.error(
+            `[export] Page ${i + 1} failed:`,
+            pageErr
+          );
+          results.push({
+            pageIndex: i,
+            ok: false,
+            error: pageErr.message,
+          });
         }
 
-        // Brief pause between pages: lets the browser process download
-        // prompts and prevents blocking the main thread on large pages.
+        /* Delay between downloads so browser processes them. */
         if (i < totalPages - 1) {
-          await new Promise((resolve) => setTimeout(resolve, 250));
+          await new Promise((resolve) => setTimeout(resolve, 400));
         }
       }
 
-      const succeeded = results.filter((r) => !r.error);
-      const failed = results.filter((r) => r.error);
+      const succeeded = results.filter((r) => r.ok);
+      const failed = results.filter((r) => !r.ok);
 
       if (failed.length === 0) {
         notify(
-          `Exported ${succeeded.length} page${succeeded.length === 1 ? "" : "s"} as PNG.`,
+          `Exported ${succeeded.length} page${
+            succeeded.length === 1 ? "" : "s"
+          } as PNG.`,
           "success"
         );
       } else if (succeeded.length === 0) {
         notify(
-          `Export failed for all ${failed.length} page${failed.length === 1 ? "" : "s"}.`,
+          `Export failed for all ${failed.length} page${
+            failed.length === 1 ? "" : "s"
+          }. Check the console for details.`,
           "error"
         );
       } else {
+        const failedNums = failed
+          .map((r) => r.pageIndex + 1)
+          .join(", ");
         notify(
-          `Exported ${succeeded.length} of ${totalPages} pages; ` +
-            `${failed.length} failed.`,
+          `Exported ${succeeded.length} of ${totalPages} pages. ` +
+            `Failed: page ${failedNums}.`,
           "error"
         );
       }
 
       return results;
     } catch (err) {
-      console.error("[export] Failed:", err);
+      console.error("[export] Batch failed:", err);
       notify(`Export failed: ${err.message}`, "error");
       return null;
     }
   }
 
   /* -------------------------------------------------------------
-     Utility: preview the scale that export will use (for UI hints)
+     Utility: preview the scale export will use
      ------------------------------------------------------------- */
 
   function previewExportScale(page) {
