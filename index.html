@@ -145,6 +145,34 @@
             <span class="optional-tag">All fields optional</span>
           </div>
           <p class="panel-intro">Fill only the information you have. Blank fields remain blank in the preview.</p>
+          <section class="font-settings" aria-label="Text font settings">
+            <div class="font-settings-heading"><strong>Text appearance</strong><span>Applies to certificate text</span></div>
+            <label for="certificate-font">Font style</label>
+            <select id="certificate-font">
+              <option value="Arial, sans-serif">Arial</option>
+              <option value="Georgia, serif">Georgia</option>
+              <option value="'Times New Roman', serif">Times New Roman</option>
+              <option value="'Courier New', monospace">Courier New</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+              <option value="Tahoma, sans-serif">Tahoma</option>
+              <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+              <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
+              <option value="cursive">Cursive</option>
+              <option value="system-ui, sans-serif">System UI</option>
+              <option value="fantasy">Fantasy</option>
+              <option value="monospace">Monospace</option>
+            </select>
+            <label for="certificate-font-weight">Font weight</label>
+            <select id="certificate-font-weight">
+              <option value="400">Normal</option>
+              <option value="700">Bold</option>
+              <option value="300">Thin</option>
+              <option value="custom">Custom</option>
+            </select>
+            <label id="custom-font-weight-label" for="custom-font-weight" class="hidden">Custom weight (100–900)</label>
+            <input id="custom-font-weight" class="hidden" type="number" min="100" max="900" step="100" value="500">
+            <p class="font-settings-note">Font settings are saved in this browser. Actual appearance depends on fonts available on the device.</p>
+          </section>
           <div id="fields-form" class="fields-form"></div>
           <div class="input-footer">
             <button id="clear-form" class="btn btn-quiet" type="button">Clear entered details</button>
