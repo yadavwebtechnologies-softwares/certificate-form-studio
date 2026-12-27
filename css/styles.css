@@ -326,3 +326,9 @@ h3 { margin: 0 0 14px; font-size: 13px; color: #526078; text-transform: uppercas
 #dashboard.admin-settings-open > #certificate-grid {
   display: none;
 }
+
+/* Per-field live font-size controls */
+.position-inputs.font-size-control-row { align-items: end; }
+.position-inputs.font-size-control-row label:first-child { width: 92px; }
+.position-inputs.font-size-control-row .font-size-range-label { flex: 1; min-width: 130px; }
+.position-inputs.font-size-control-row input[type="range"] { padding: 0; accent-color: var(--primary, #5367d5); }
