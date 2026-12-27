@@ -143,8 +143,57 @@
     drag: null,
     currentSignatureField: null,
     signaturePadDirty: false,
-    signatureUploadData: null
+    signatureUploadData: null,
+    fontFamily: 'Arial, sans-serif',
+    fontWeight: '400'
   };
+
+  const FONT_PREFS_KEY = 'cfs-font-preferences-v1';
+  function loadFontPreferences() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(FONT_PREFS_KEY) || '{}');
+      if (typeof saved.family === 'string') state.fontFamily = saved.family;
+      if (/^(100|200|300|400|500|600|700|800|900)$/.test(String(saved.weight))) state.fontWeight = String(saved.weight);
+    } catch (error) {
+      console.warn('Font preferences could not be loaded.', error);
+    }
+  }
+  function saveFontPreferences() {
+    try { localStorage.setItem(FONT_PREFS_KEY, JSON.stringify({ family: state.fontFamily, weight: state.fontWeight })); }
+    catch (error) { console.warn('Font preferences could not be saved.', error); }
+  }
+  function applyFontPreferences() {
+    const family = el('certificate-font');
+    const weight = el('certificate-font-weight');
+    const custom = el('custom-font-weight');
+    const customLabel = el('custom-font-weight-label');
+    if (!family || !weight) return;
+    family.value = state.fontFamily;
+    weight.value = ['300', '400', '700'].includes(state.fontWeight) ? state.fontWeight : 'custom';
+    const showCustom = weight.value === 'custom';
+    custom.classList.toggle('hidden', !showCustom);
+    customLabel.classList.toggle('hidden', !showCustom);
+    if (showCustom) custom.value = state.fontWeight;
+  }
+  loadFontPreferences();
+  el('certificate-font')?.addEventListener('change', () => {
+    state.fontFamily = el('certificate-font').value;
+    saveFontPreferences();
+    if (state.certificate) drawPreview();
+  });
+  el('certificate-font-weight')?.addEventListener('change', () => {
+    const value = el('certificate-font-weight').value;
+    state.fontWeight = value === 'custom' ? String(clamp(Number(el('custom-font-weight').value) || 500, 100, 900)) : value;
+    applyFontPreferences(); saveFontPreferences();
+    if (state.certificate) drawPreview();
+  });
+  el('custom-font-weight')?.addEventListener('change', () => {
+    state.fontWeight = String(clamp(Number(el('custom-font-weight').value) || 500, 100, 900));
+    el('custom-font-weight').value = state.fontWeight;
+    saveFontPreferences();
+    if (state.certificate) drawPreview();
+  });
+  applyFontPreferences();
 
   const canvas = el('preview-canvas');
   const ctx = canvas.getContext('2d');
@@ -578,7 +627,8 @@
     const h = rect[3] * height;
     if (w <= 2 || h <= 2) return;
 
-    const fontStack = field.fontFamily || window.APP_CONFIG?.handwritingFont || '"Comic Sans MS", cursive';
+    const fontStack = state.fontFamily || field.fontFamily || window.APP_CONFIG?.handwritingFont || '"Comic Sans MS", cursive';
+    const fontWeight = state.fontWeight || '400';
     const configuredSize = Number(field.fontSize);
     const minimumSize = Math.max(8, Number(field.minFontSize) || MIN_FONT_SIZE);
     const maximumSize = Math.max(minimumSize, Number(field.maxFontSize) || 38);
@@ -588,7 +638,7 @@
 
     const innerWidth = Math.max(1, w - 4);
     const lineHeightRatio = Number(field.lineHeight) > 0 ? Number(field.lineHeight) : 1.12;
-    let lines = multiline ? wrapLines(context, text, innerWidth, fontStack, fontSize) : [String(text)];
+    let lines = multiline ? wrapLines(context, text, innerWidth, fontStack, fontSize, fontWeight) : [String(text)];
     let lineHeight = fontSize * lineHeightRatio;
     let maxLines = multiline
       ? Math.max(1, Math.floor((h * 0.92) / lineHeight))
@@ -596,7 +646,7 @@
 
     // Reduce font size until the text fits the available width and number of lines.
     while (fontSize > minimumSize && (
-      lines.some((line) => measure(context, line, fontStack, fontSize) > innerWidth) ||
+      lines.some((line) => measure(context, line, fontStack, fontSize, fontWeight) > innerWidth) ||
       (multiline && lines.length > maxLines)
     )) {
       fontSize = Math.max(minimumSize, fontSize - 0.5);
@@ -611,7 +661,7 @@
 
     context.save();
     context.fillStyle = color;
-    context.font = `${fontSize}px ${fontStack}`;
+    context.font = `${fontWeight} ${fontSize}px ${fontStack}`;
     context.textAlign = field.textAlign === 'center' || field.textAlign === 'right' ? field.textAlign : 'left';
     const customBaseline = getFieldBaseline(field, multiline);
     context.textBaseline = customBaseline === null ? 'middle' : 'alphabetic';
@@ -654,15 +704,15 @@
     context.restore();
   }
 
-  function measure(context, text, fontStack, size) {
+  function measure(context, text, fontStack, size, weight = '400') {
     context.save();
-    context.font = `${size}px ${fontStack}`;
+    context.font = `${weight} ${size}px ${fontStack}`;
     const width = context.measureText(text).width;
     context.restore();
     return width;
   }
 
-  function wrapLines(context, text, maxWidth, fontStack, size) {
+  function wrapLines(context, text, maxWidth, fontStack, size, weight = '400') {
     context.save();
     context.font = `${size}px ${fontStack}`;
     const paragraphs = String(text).split(/\r?\n/);
