@@ -26,6 +26,11 @@
   ],
   "certificates": [
     {
+      "id": "gorkha",
+      "name": "Gorkha Certificate",
+      "configPath": "assets/certificates/gorkha/fields.json"
+    },
+    {
       "id": "caste",
       "name": "Caste Certificate",
       "configPath": "assets/certificates/caste/fields.json"
