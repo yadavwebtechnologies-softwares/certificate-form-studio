@@ -155,7 +155,8 @@
     signaturePadDirty: false,
     signatureUploadData: null,
     fontFamily: 'Kalam, cursive',
-    fontWeight: '400'
+    fontWeight: '400',
+    previewFontSize: 20
   };
 
   const FONT_PREFS_KEY = 'cfs-font-preferences-v1';
@@ -205,6 +206,30 @@
     if (state.certificate) drawPreview();
   });
   applyFontPreferences();
+
+  const PREVIEW_FONT_SIZE_KEY = 'cfs-preview-font-size-v1';
+  function applyPreviewFontSize(value, persist = true) {
+    state.previewFontSize = clamp(Number(value) || 20, 10, 40);
+    const slider = el('certificate-font-size');
+    const number = el('certificate-font-size-number');
+    if (slider) slider.value = String(state.previewFontSize);
+    if (number) number.value = String(state.previewFontSize);
+    if (persist) {
+      try { localStorage.setItem(PREVIEW_FONT_SIZE_KEY, String(state.previewFontSize)); }
+      catch (error) { console.warn('Preview font size could not be saved.', error); }
+    }
+    if (state.certificate) drawPreview();
+  }
+  try {
+    const savedPreviewSize = Number(localStorage.getItem(PREVIEW_FONT_SIZE_KEY));
+    if (savedPreviewSize >= 10 && savedPreviewSize <= 40) state.previewFontSize = savedPreviewSize;
+  } catch (error) {
+    console.warn('Preview font size could not be loaded.', error);
+  }
+  applyPreviewFontSize(state.previewFontSize, false);
+  el('certificate-font-size')?.addEventListener('input', (event) => applyPreviewFontSize(event.target.value));
+  el('certificate-font-size-number')?.addEventListener('input', (event) => applyPreviewFontSize(event.target.value));
+
   if (document.fonts?.ready) document.fonts.ready.then(() => { if (state.certificate) drawPreview(); });
 
   const canvas = el('preview-canvas');
@@ -643,11 +668,12 @@
     const fontStack = state.fontFamily || field.fontFamily || window.APP_CONFIG?.handwritingFont || 'Caveat, cursive';
     const fontWeight = state.fontWeight || '400';
     const configuredSize = Number(field.fontSize);
+    const sizeScale = state.previewFontSize / 20;
     const minimumSize = Math.max(8, Number(field.minFontSize) || MIN_FONT_SIZE);
-    const maximumSize = Math.max(minimumSize, Number(field.maxFontSize) || 38);
+    const maximumSize = Math.max(minimumSize, (Number(field.maxFontSize) || 38) * sizeScale);
     let fontSize = Number.isFinite(configuredSize) && configuredSize > 0
-      ? clamp(configuredSize, minimumSize, maximumSize)
-      : clamp(h * (multiline ? 0.48 : 0.62), minimumSize, maximumSize);
+      ? clamp(configuredSize * sizeScale, minimumSize, maximumSize)
+      : clamp(h * (multiline ? 0.48 : 0.62) * sizeScale, minimumSize, maximumSize);
 
     const innerWidth = Math.max(1, w - 4);
     const lineHeightRatio = Number(field.lineHeight) > 0 ? Number(field.lineHeight) : 1.12;
