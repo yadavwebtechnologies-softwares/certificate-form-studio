@@ -558,11 +558,11 @@
       "type": "signature",
       "page": 1,
       "required": false,
-      "rect": [0.5874, 0.7163, 0.2073, 0.02197],
-      "fontSize": 30,
-      "minFontSize": 14,
-      "maxFontSize": 60,
-      "fontFamily": "Times New Roman",
+      "rect": [0.5874, 0.7373, 0.2073, 0.02197],
+      "fontSize": 44,
+      "minFontSize": 18,
+      "maxFontSize": 80,
+      "fontFamily": "Caveat",
       "fontWeight": 400,
       "textColor": "#111111",
       "textAlign": "center",
@@ -570,11 +570,10 @@
       "multiline": false,
       "visible": true,
       "linkToField": "applicant_name",
-      "typedFontSize": 30,
-      "typedFontFamily": "Times New Roman",
+      "typedFontSize": 44,
+      "typedFontFamily": "Caveat",
       "typedFontWeight": 400,
       "typedFontColor": "#111111"
     }
-
   ]
 }
