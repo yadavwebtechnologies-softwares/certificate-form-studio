@@ -1071,8 +1071,14 @@
       const raw = localStorage.getItem(`cfs-layout-${state.certificate.id}`);
       if (!raw) return;
       const saved = JSON.parse(raw);
+      const isVersioned = saved && typeof saved === 'object' && saved._layoutRevision !== undefined;
+      if (state.certificate.id === 'delayed-birth-certificate' && (!isVersioned || saved._layoutRevision !== state.config.layoutRevision)) {
+        localStorage.removeItem(`cfs-layout-${state.certificate.id}`);
+        return;
+      }
+      const savedFields = isVersioned ? saved.fields : saved;
       state.config.fields.forEach((field) => {
-        const position = saved[field.id];
+        const position = savedFields[field.id];
         if (!position) return;
         if (position.rect) field.rect = position.rect;
         if (position.anchors) field.anchors = position.anchors;
@@ -1094,6 +1100,7 @@
       if (['left', 'center', 'right'].includes(field.textAlign)) item.textAlign = field.textAlign;
       if (Object.keys(item).length) output[field.id] = item;
     });
+    if (state.certificate?.id === 'delayed-birth-certificate') return { _layoutRevision: state.config.layoutRevision, fields: output };
     return output;
   }
 
