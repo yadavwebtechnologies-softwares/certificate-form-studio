@@ -1,0 +1,28 @@
+{
+  "_readme": [
+    "Certificate Form Studio — certificate registry.",
+    "",
+    "This file is fetched by js/config.js → loadRegistry() at startup.",
+    "Each entry in \"certificates\" describes one certificate type that",
+    "appears in the Certificate dropdown. Add an entry here for every",
+    "certificate whose form artwork you have provided.",
+    "",
+    "ENTRY SHAPE (all fields except \"id\" are optional):",
+    "  {",
+    "    \"id\":         \"certificate-one\",                    // required, unique, URL-safe",
+    "    \"name\":       \"Experience Certificate\",             // shown in the dropdown",
+    "    \"configPath\": \"assets/certificates/certificate-one/fields.json\"",
+    "  }",
+    "",
+    "configPath is where the certificate's field definitions and page",
+    "metadata live. If configPath is omitted, it defaults to:",
+    "  assets/certificates/<id>/fields.json",
+    "",
+    "The referenced fields.json must be reachable from the deployed site.",
+    "See assets/certificates/<id>/fields.json for the field-schema shape.",
+    "",
+    "NO certificates are registered yet — add the first entry once the",
+    "original form images have been supplied and inspected."
+  ],
+  "certificates": []
+}
