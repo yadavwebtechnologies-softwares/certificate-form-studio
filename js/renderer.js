@@ -488,17 +488,51 @@ async function drawField(ctx, field, value, pageWidth, pageHeight, opts) {
       return;
     }
 
-    /* ---- signature: value is a data URL ---- */
+    /* ---- signature: data URL -> image, text -> typed signature ---- */
     case "signature": {
       if (typeof value !== "string" || !value) return;
-      const image = await preloadImage(value);
-      if (!image) {
-        console.warn(`[renderer] Signature image failed to load for "${field.id}".`);
+
+      // Drawn or uploaded signature (data URL) -> render as image
+      if (value.startsWith("data:")) {
+        const image = await preloadImage(value);
+        if (!image) {
+          console.warn(
+            `[renderer] Signature image failed to load for "${field.id}".`
+          );
+          return;
+        }
+        ctx.save();
+        drawSignatureImage(ctx, image, rectPx);
+        ctx.restore();
         return;
       }
-      ctx.save();
-      drawSignatureImage(ctx, image, rectPx);
-      ctx.restore();
+
+      // Typed signature (plain text) -> render as styled text.
+      // Uses typedFont* properties from the field config, falling
+      // back to the field's normal font properties if not provided.
+      const typedSize = Number(field.typedFontSize) || field.fontSize || 72;
+      const typedFamily =
+        field.typedFontFamily || field.fontFamily || "Caveat";
+      const typedWeight =
+        Number(field.typedFontWeight) || field.fontWeight || 400;
+      const typedColor =
+        field.typedFontColor || field.textColor || "#1b2a4a";
+
+      const typedField = {
+        ...field,
+        fontSize: typedSize,
+        minFontSize: Math.max(8, Math.round(typedSize * 0.4)),
+        maxFontSize: typedSize,
+        fontFamily: typedFamily,
+        fontWeight: typedWeight,
+        textColor: typedColor,
+        textAlign: field.textAlign || "left",
+        baseline: "middle",
+        multiline: false,
+        lineHeight: 1.2,
+      };
+
+      drawTextField(ctx, typedField, value, rectPx, opts);
       return;
     }
 
