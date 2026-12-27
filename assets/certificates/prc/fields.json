@@ -1,0 +1,601 @@
+
+
+{
+  "certificateId": "prc-higher-education",
+  "title": "Permanent Residence Certificate for Higher Education",
+  "pageCount": 3,
+  "coordinateSystem": "normalized-0-to-1",
+  "notes": "PRC Higher Education application. Original page images must remain unchanged. All input fields are optional in the application UI. Coordinates are initial estimates and must be visually calibrated using Adjust placement mode.",
+  "fields": [
+    {
+      "id": "applicant_name",
+      "label": "Applicant's Name",
+      "section": "Applicant Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.320, 0.315, 0.235, 0.023]
+    },
+    {
+      "id": "date_of_birth",
+      "label": "Date of Birth",
+      "section": "Applicant Details",
+      "type": "date",
+      "format": "dd/mm/yyyy",
+      "page": 1,
+      "rect": [0.320, 0.340, 0.235, 0.023]
+    },
+    {
+      "id": "mobile_number",
+      "label": "Mobile Number",
+      "section": "Applicant Details",
+      "type": "number",
+      "page": 1,
+      "rect": [0.320, 0.365, 0.235, 0.023]
+    },
+    {
+      "id": "passport_number",
+      "label": "Passport Number",
+      "section": "Applicant Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.320, 0.390, 0.235, 0.023]
+    },
+    {
+      "id": "father_name",
+      "label": "Father's Name",
+      "section": "Family Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.320, 0.415, 0.235, 0.023]
+    },
+    {
+      "id": "mother_name",
+      "label": "Mother's Name",
+      "section": "Family Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.320, 0.440, 0.235, 0.023]
+    },
+    {
+      "id": "spouse_name",
+      "label": "Spouse Name",
+      "section": "Family Details",
+      "type": "text",
+      "page": 1,
+      "rect": [0.320, 0.465, 0.235, 0.023]
+    },
+    {
+      "id": "country",
+      "label": "Permanent Address - Country",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.535, 0.165, 0.022]
+    },
+    {
+      "id": "state",
+      "label": "Permanent Address - State",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.568, 0.165, 0.022]
+    },
+    {
+      "id": "district",
+      "label": "Permanent Address - District",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.600, 0.165, 0.022]
+    },
+    {
+      "id": "subdivision",
+      "label": "Permanent Address - Sub-Division",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.632, 0.165, 0.022]
+    },
+    {
+      "id": "revenue_circle",
+      "label": "Revenue Circle",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.665, 0.165, 0.022]
+    },
+    {
+      "id": "village_town",
+      "label": "Village / Town",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.697, 0.165, 0.022]
+    },
+    {
+      "id": "post_office",
+      "label": "Post Office",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.729, 0.165, 0.022]
+    },
+    {
+      "id": "mouza",
+      "label": "Mouza",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.762, 0.165, 0.022]
+    },
+    {
+      "id": "police_station",
+      "label": "Police Station",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.794, 0.165, 0.022]
+    },
+    {
+      "id": "house_number",
+      "label": "House Number",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.827, 0.165, 0.022]
+    },
+    {
+      "id": "pin_code",
+      "label": "Permanent Address - PIN Code",
+      "section": "Permanent Address",
+      "type": "number",
+      "page": 1,
+      "rect": [0.240, 0.859, 0.165, 0.022]
+    },
+    {
+      "id": "police_station_code",
+      "label": "Police Station Code",
+      "section": "Permanent Address",
+      "type": "text",
+      "page": 1,
+      "rect": [0.240, 0.892, 0.165, 0.022]
+    },
+    {
+      "id": "duration_years",
+      "label": "Permanent Residence Duration - Years",
+      "section": "Permanent Address",
+      "type": "number",
+      "page": 1,
+      "rect": [0.235, 0.925, 0.055, 0.022]
+    },
+    {
+      "id": "duration_months",
+      "label": "Permanent Residence Duration - Months",
+      "section": "Permanent Address",
+      "type": "number",
+      "page": 1,
+      "rect": [0.345, 0.925, 0.060, 0.022]
+    },
+    {
+      "id": "resAddressMode",
+      "label": "Residential Address",
+      "section": "Residential Address",
+      "type": "choice",
+      "page": 2,
+      "options": [
+        "Same as above",
+        "Not Same"
+      ],
+      "anchors": {
+        "Same as above": {
+          "x": 0.570,
+          "y": 0.085,
+          "w": 0.025,
+          "h": 0.020
+        },
+        "Not Same": {
+          "x": 0.815,
+          "y": 0.085,
+          "w": 0.025,
+          "h": 0.020
+        }
+      }
+    },
+    {
+      "id": "res_country",
+      "label": "Residential Address - Country",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "country",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.128, 0.180, 0.022]
+    },
+    {
+      "id": "res_state",
+      "label": "Residential Address - State",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "state",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.160, 0.180, 0.022]
+    },
+    {
+      "id": "res_district",
+      "label": "Residential Address - District",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "district",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.192, 0.180, 0.022]
+    },
+    {
+      "id": "res_subdivision",
+      "label": "Residential Address - Sub-Division",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "subdivision",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.224, 0.180, 0.022]
+    },
+    {
+      "id": "res_revenue_circle",
+      "label": "Residential Address - Revenue Circle",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "revenue_circle",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.256, 0.180, 0.022]
+    },
+    {
+      "id": "res_village_town",
+      "label": "Residential Address - Village / Town",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "village_town",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.288, 0.180, 0.022]
+    },
+    {
+      "id": "res_post_office",
+      "label": "Residential Address - Post Office",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "post_office",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.320, 0.180, 0.022]
+    },
+    {
+      "id": "res_mouza",
+      "label": "Residential Address - Mouza",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "mouza",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.352, 0.180, 0.022]
+    },
+    {
+      "id": "res_police_station",
+      "label": "Residential Address - Police Station",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "police_station",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.384, 0.180, 0.022]
+    },
+    {
+      "id": "res_house_number",
+      "label": "Residential Address - House Number",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "house_number",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.416, 0.180, 0.022]
+    },
+    {
+      "id": "res_pin_code",
+      "label": "Residential Address - PIN Code",
+      "section": "Residential Address",
+      "type": "number",
+      "page": 2,
+      "copyFrom": "pin_code",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.448, 0.180, 0.022]
+    },
+    {
+      "id": "res_police_station_code",
+      "label": "Residential Address - Police Station Code",
+      "section": "Residential Address",
+      "type": "text",
+      "page": 2,
+      "copyFrom": "police_station_code",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.480, 0.180, 0.022]
+    },
+    {
+      "id": "res_duration_years",
+      "label": "Residential Duration - Years",
+      "section": "Residential Address",
+      "type": "number",
+      "page": 2,
+      "copyFrom": "duration_years",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.230, 0.512, 0.070, 0.022]
+    },
+    {
+      "id": "res_duration_months",
+      "label": "Residential Duration - Months",
+      "section": "Residential Address",
+      "type": "number",
+      "page": 2,
+      "copyFrom": "duration_months",
+      "showWhen": {
+        "field": "resAddressMode",
+        "equals": "Not Same"
+      },
+      "rect": [0.340, 0.512, 0.070, 0.022]
+    },
+    {
+      "id": "institution_name",
+      "label": "Name of Institution Where Studied Last",
+      "section": "PRC Related Information",
+      "type": "text",
+      "page": 2,
+      "rect": [0.730, 0.735, 0.180, 0.022]
+    },
+    {
+      "id": "criminal_record",
+      "label": "Criminal Record / Proceedings",
+      "section": "PRC Related Information",
+      "type": "choice",
+      "page": 2,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "anchors": {
+        "Yes": {
+          "x": 0.595,
+          "y": 0.780,
+          "w": 0.035,
+          "h": 0.020
+        },
+        "No": {
+          "x": 0.705,
+          "y": 0.780,
+          "w": 0.035,
+          "h": 0.020
+        }
+      }
+    },
+    {
+      "id": "page2_applicant_signature",
+      "label": "Applicant Signature - Page 2",
+      "section": "Signature",
+      "type": "signature",
+      "page": 2,
+      "rect": [0.690, 0.905, 0.180, 0.045]
+    },
+    {
+      "id": "supporting_document_user_form",
+      "label": "Upload hard copy of User Form",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.125,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_photo",
+      "label": "Passport Size Photograph",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.145,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_land_records",
+      "label": "Immovable Property Records and Land Revenue Receipt",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.180,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_voter_list",
+      "label": "Certified Voters List",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.230,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_birth_certificate",
+      "label": "Birth Certificate",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.285,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_hslc",
+      "label": "HSLC Certificate / Admit Card",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.310,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_residence_history",
+      "label": "Parents / Forefathers / Guardian Residence Documents",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.365,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_passport_nrc",
+      "label": "Indian Passport / NRC 1951",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.430,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_address_proof",
+      "label": "Address Proof of Self or Parent",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.505,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_passport_nrc_copy",
+      "label": "Additional Indian Passport / NRC 1951 Copy",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.555,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "supporting_document_employment",
+      "label": "Employment Certificate",
+      "section": "Supporting Documents",
+      "type": "checkbox",
+      "page": 3,
+      "anchors": {
+        "checked": {
+          "x": 0.150,
+          "y": 0.605,
+          "w": 0.018,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "page3_applicant_signature",
+      "label": "Applicant Signature - Page 3",
+      "section": "Signature",
+      "type": "signature",
+      "page": 3,
+      "rect": [0.690, 0.905, 0.180, 0.045]
+    }
+  ]
+}
