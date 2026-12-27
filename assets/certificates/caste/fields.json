@@ -3,7 +3,7 @@
   "title": "Caste Certificate",
   "pageCount": 2,
   "coordinateSystem": "normalized-0-to-1",
-  "notes": "Initial field rectangles are approximate and must be fine-tuned in Adjust placement mode against the exact original page images. All fields are optional. The original page images must never be modified.",
+  "notes": "Caste Certificate 2-page configuration. Text fields use independent baseline values supported by the updated app.js renderer. The original source images are 1447x2048 pixels. Horizontal writing-area positions and checkbox anchors are retained from the supplied map; text baselines are aligned near the dotted writing rows. Applicant name supports the two original name lines. These are initial calibration values and should be visually checked in the live preview at 100% zoom. Original page images must never be modified.",
   "fields": [
     {
       "id": "application_category",
@@ -11,13 +11,44 @@
       "section": "Application Details",
       "type": "choice",
       "page": 1,
-      "options": ["SC", "ST(H)", "ST(P)", "OBC", "MOBC"],
+      "options": [
+        "SC",
+        "ST(H)",
+        "ST(P)",
+        "OBC",
+        "MOBC"
+      ],
       "anchors": {
-        "SC": { "x": 0.346, "y": 0.315, "w": 0.030, "h": 0.020 },
-        "ST(H)": { "x": 0.382, "y": 0.315, "w": 0.050, "h": 0.020 },
-        "ST(P)": { "x": 0.438, "y": 0.315, "w": 0.050, "h": 0.020 },
-        "OBC": { "x": 0.496, "y": 0.315, "w": 0.044, "h": 0.020 },
-        "MOBC": { "x": 0.544, "y": 0.315, "w": 0.056, "h": 0.020 }
+        "SC": {
+          "x": 0.346,
+          "y": 0.315,
+          "w": 0.03,
+          "h": 0.02
+        },
+        "ST(H)": {
+          "x": 0.382,
+          "y": 0.315,
+          "w": 0.05,
+          "h": 0.02
+        },
+        "ST(P)": {
+          "x": 0.438,
+          "y": 0.315,
+          "w": 0.05,
+          "h": 0.02
+        },
+        "OBC": {
+          "x": 0.496,
+          "y": 0.315,
+          "w": 0.044,
+          "h": 0.02
+        },
+        "MOBC": {
+          "x": 0.544,
+          "y": 0.315,
+          "w": 0.056,
+          "h": 0.02
+        }
       }
     },
     {
@@ -26,12 +57,37 @@
       "section": "Applicant Details",
       "type": "choice",
       "page": 1,
-      "options": ["Mr", "Mrs", "Miss", "Others"],
+      "options": [
+        "Mr",
+        "Mrs",
+        "Miss",
+        "Others"
+      ],
       "anchors": {
-        "Mr": { "x": 0.455, "y": 0.357, "w": 0.027, "h": 0.020 },
-        "Mrs": { "x": 0.486, "y": 0.357, "w": 0.036, "h": 0.020 },
-        "Miss": { "x": 0.528, "y": 0.357, "w": 0.038, "h": 0.020 },
-        "Others": { "x": 0.572, "y": 0.357, "w": 0.060, "h": 0.020 }
+        "Mr": {
+          "x": 0.455,
+          "y": 0.357,
+          "w": 0.027,
+          "h": 0.02
+        },
+        "Mrs": {
+          "x": 0.486,
+          "y": 0.357,
+          "w": 0.036,
+          "h": 0.02
+        },
+        "Miss": {
+          "x": 0.528,
+          "y": 0.357,
+          "w": 0.038,
+          "h": 0.02
+        },
+        "Others": {
+          "x": 0.572,
+          "y": 0.357,
+          "w": 0.06,
+          "h": 0.02
+        }
       }
     },
     {
@@ -40,7 +96,18 @@
       "section": "Applicant Details",
       "type": "textarea",
       "page": 1,
-      "rect": [0.450, 0.354, 0.430, 0.060]
+      "rect": [
+        0.449205,
+        0.351562,
+        0.431928,
+        0.081055
+      ],
+      "baseline": 0.18,
+      "fontSize": 25,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "lineHeight": 2.9,
+      "textAlign": "left"
     },
     {
       "id": "mobile_number",
@@ -48,7 +115,18 @@
       "section": "Applicant Details",
       "type": "number",
       "page": 1,
-      "rect": [0.455, 0.413, 0.425, 0.022]
+      "rect": [
+        0.455,
+        0.411133,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "date_of_birth",
@@ -57,7 +135,18 @@
       "type": "date",
       "format": "dd/mm/yyyy",
       "page": 1,
-      "rect": [0.455, 0.443, 0.425, 0.022]
+      "rect": [
+        0.455,
+        0.453613,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "caste_tribe_community",
@@ -65,7 +154,18 @@
       "section": "Applicant Details",
       "type": "text",
       "page": 1,
-      "rect": [0.455, 0.497, 0.425, 0.025]
+      "rect": [
+        0.455,
+        0.512695,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "sub_category",
@@ -73,7 +173,18 @@
       "section": "Applicant Details",
       "type": "text",
       "page": 1,
-      "rect": [0.455, 0.524, 0.425, 0.022]
+      "rect": [
+        0.455,
+        0.539551,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "father_name",
@@ -81,7 +192,18 @@
       "section": "Family Details",
       "type": "text",
       "page": 1,
-      "rect": [0.455, 0.557, 0.425, 0.022]
+      "rect": [
+        0.455,
+        0.58252,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "mother_name",
@@ -89,7 +211,18 @@
       "section": "Family Details",
       "type": "text",
       "page": 1,
-      "rect": [0.455, 0.590, 0.425, 0.022]
+      "rect": [
+        0.455,
+        0.625,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "epic_number",
@@ -97,7 +230,18 @@
       "section": "Additional Details",
       "type": "text",
       "page": 1,
-      "rect": [0.455, 0.621, 0.425, 0.022]
+      "rect": [
+        0.455,
+        0.668457,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "email",
@@ -105,23 +249,56 @@
       "section": "Additional Details",
       "type": "email",
       "page": 1,
-      "rect": [0.455, 0.652, 0.425, 0.022]
+      "rect": [
+        0.455,
+        0.710938,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "address_line_1",
       "label": "Address Line 1",
       "section": "Address",
-      "type": "textarea",
+      "type": "text",
       "page": 1,
-      "rect": [0.455, 0.716, 0.425, 0.025]
+      "rect": [
+        0.455,
+        0.796875,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "address_line_2",
       "label": "Address Line 2",
       "section": "Address",
-      "type": "textarea",
+      "type": "text",
       "page": 1,
-      "rect": [0.455, 0.756, 0.425, 0.025]
+      "rect": [
+        0.455,
+        0.839844,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "state",
@@ -129,7 +306,18 @@
       "section": "Address",
       "type": "text",
       "page": 1,
-      "rect": [0.455, 0.793, 0.425, 0.022]
+      "rect": [
+        0.455,
+        0.882324,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "district",
@@ -137,7 +325,18 @@
       "section": "Address",
       "type": "text",
       "page": 1,
-      "rect": [0.455, 0.824, 0.425, 0.022]
+      "rect": [
+        0.455,
+        0.90918,
+        0.425,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "subdivision",
@@ -145,7 +344,18 @@
       "section": "Locality Details",
       "type": "text",
       "page": 2,
-      "rect": [0.455, 0.083, 0.420, 0.022]
+      "rect": [
+        0.455,
+        0.070801,
+        0.42,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "circle_office",
@@ -153,7 +363,18 @@
       "section": "Locality Details",
       "type": "text",
       "page": 2,
-      "rect": [0.455, 0.109, 0.420, 0.022]
+      "rect": [
+        0.455,
+        0.097168,
+        0.42,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "mouza",
@@ -161,7 +382,18 @@
       "section": "Locality Details",
       "type": "text",
       "page": 2,
-      "rect": [0.455, 0.135, 0.420, 0.022]
+      "rect": [
+        0.455,
+        0.123535,
+        0.42,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "village",
@@ -169,7 +401,18 @@
       "section": "Locality Details",
       "type": "text",
       "page": 2,
-      "rect": [0.455, 0.161, 0.420, 0.022]
+      "rect": [
+        0.455,
+        0.150391,
+        0.42,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "police_station",
@@ -177,7 +420,18 @@
       "section": "Locality Details",
       "type": "text",
       "page": 2,
-      "rect": [0.455, 0.191, 0.420, 0.022]
+      "rect": [
+        0.455,
+        0.176758,
+        0.42,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "post_office",
@@ -185,7 +439,18 @@
       "section": "Locality Details",
       "type": "text",
       "page": 2,
-      "rect": [0.455, 0.216, 0.420, 0.022]
+      "rect": [
+        0.455,
+        0.203125,
+        0.42,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "pin_code",
@@ -193,7 +458,18 @@
       "section": "Locality Details",
       "type": "number",
       "page": 2,
-      "rect": [0.455, 0.243, 0.420, 0.022]
+      "rect": [
+        0.455,
+        0.229492,
+        0.42,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left",
+      "lineHeight": 1.12
     },
     {
       "id": "declaration",
@@ -202,7 +478,12 @@
       "type": "checkbox",
       "page": 2,
       "anchors": {
-        "checked": { "x": 0.095, "y": 0.618, "w": 0.025, "h": 0.022 }
+        "checked": {
+          "x": 0.095,
+          "y": 0.618,
+          "w": 0.025,
+          "h": 0.022
+        }
       }
     },
     {
@@ -212,7 +493,17 @@
       "type": "date",
       "format": "dd/mm/yyyy",
       "page": 2,
-      "rect": [0.155, 0.771, 0.230, 0.022]
+      "rect": [
+        0.154803,
+        0.757812,
+        0.231513,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left"
     },
     {
       "id": "place",
@@ -220,7 +511,17 @@
       "section": "Date and Signature",
       "type": "text",
       "page": 2,
-      "rect": [0.155, 0.810, 0.230, 0.022]
+      "rect": [
+        0.154803,
+        0.795898,
+        0.231513,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 24,
+      "minFontSize": 12,
+      "maxFontSize": 28,
+      "textAlign": "left"
     },
     {
       "id": "applicant_signature_name",
@@ -229,7 +530,17 @@
       "type": "derived",
       "derivedFrom": "applicant_name",
       "page": 2,
-      "rect": [0.600, 0.752, 0.235, 0.022]
+      "rect": [
+        0.597789,
+        0.737305,
+        0.24188,
+        0.021484
+      ],
+      "baseline": 0.59,
+      "fontSize": 22,
+      "minFontSize": 12,
+      "maxFontSize": 25,
+      "textAlign": "center"
     },
     {
       "id": "applicant_signature",
@@ -237,7 +548,12 @@
       "section": "Date and Signature",
       "type": "signature",
       "page": 2,
-      "rect": [0.590, 0.704, 0.250, 0.045]
+      "rect": [
+        0.59,
+        0.704,
+        0.25,
+        0.045
+      ]
     }
   ]
 }
