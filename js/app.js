@@ -1026,12 +1026,20 @@
             </select>
           </label>
         </div>
+        <div class="position-inputs font-size-control-row">
+          <label>Font size (px)
+            <input type="number" min="8" max="64" step="1" data-font-size-number value="${Number(field.fontSize) > 0 ? Number(field.fontSize) : 20}">
+          </label>
+          <label class="font-size-range-label">Adjust size
+            <input type="range" min="8" max="64" step="1" data-font-size-range value="${Number(field.fontSize) > 0 ? Number(field.fontSize) : 20}">
+          </label>
+        </div>
         <div class="position-inputs baseline-control-row">
           <label>Text baseline (% of field box)
             <input type="number" min="8" max="96" step="1" data-baseline value="${Math.round(baselineValue * 100)}">
           </label>
         </div>
-        <span class="help-text">Baseline controls the actual writing-line level. Increase it to move the text lower; decrease it to move text higher. This setting affects only this field.</span>
+        <span class="help-text">Font size updates the selected field immediately. Save placement to keep the size for next time. Baseline moves the writing line up or down.</span>
       ` : ''}
       <span class="help-text">X, Y, W and H use normalized coordinates from 0 to 1. Drag the selected outline to adjust the field area.</span>`;
 
@@ -1052,6 +1060,23 @@
       selectedField.textAlign = alignmentInput.value;
       drawPreview();
     });
+
+    const fontNumber = panel.querySelector('[data-font-size-number]');
+    const fontRange = panel.querySelector('[data-font-size-range]');
+    if (fontNumber && fontRange) {
+      const updateFontSize = (value) => {
+        const selectedField = getSelectedField();
+        if (!selectedField) return;
+        const size = clamp(Number(value) || 20, 8, 64);
+        selectedField.fontSize = size;
+        fontNumber.value = String(size);
+        fontRange.value = String(size);
+        drawPreview();
+      };
+      fontNumber.addEventListener('input', () => updateFontSize(fontNumber.value));
+      fontNumber.addEventListener('change', () => updateFontSize(fontNumber.value));
+      fontRange.addEventListener('input', () => updateFontSize(fontRange.value));
+    }
 
     const baselineInput = panel.querySelector('[data-baseline]');
     if (baselineInput) {
@@ -1083,6 +1108,7 @@
         if (position.rect) field.rect = position.rect;
         if (position.anchors) field.anchors = position.anchors;
         if (isFiniteNumber(position.baseline)) field.baseline = position.baseline;
+        if (isFiniteNumber(position.fontSize)) field.fontSize = position.fontSize;
         if (['left', 'center', 'right'].includes(position.textAlign)) field.textAlign = position.textAlign;
       });
     } catch (error) {
@@ -1097,6 +1123,7 @@
       if (field.rect) item.rect = field.rect;
       if (field.anchors) item.anchors = field.anchors;
       if (isFiniteNumber(field.baseline)) item.baseline = field.baseline;
+      if (isFiniteNumber(field.fontSize)) item.fontSize = field.fontSize;
       if (['left', 'center', 'right'].includes(field.textAlign)) item.textAlign = field.textAlign;
       if (Object.keys(item).length) output[field.id] = item;
     });
