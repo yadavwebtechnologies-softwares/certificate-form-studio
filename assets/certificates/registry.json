@@ -24,5 +24,11 @@
     "NO certificates are registered yet — add the first entry once the",
     "original form images have been supplied and inspected."
   ],
-  "certificates": []
+  "certificates": [
+    {
+      "id": "caste",
+      "name": "Caste Certificate",
+      "configPath": "assets/certificates/caste/fields.json"
+    }
+  ]
 }
