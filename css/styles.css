@@ -318,3 +318,9 @@ h3 { margin: 0 0 14px; font-size: 13px; color: #526078; text-transform: uppercas
   .font-settings { grid-template-columns: 1fr; }
   .font-settings-heading, .font-settings-note { grid-column: 1; }
 }
+
+/* Keep the nested admin panel visible while hiding the library content. */
+#dashboard.admin-settings-open > .welcome-row,
+#dashboard.admin-settings-open > #certificate-grid {
+  display: none;
+}
