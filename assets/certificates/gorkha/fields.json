@@ -30,8 +30,8 @@
       "page": 0,
       "required": false,
       "rect": [
-        0.342,
-        0.365,
+        0.252,
+        0.371,
         0.27,
         0.026
       ],
@@ -55,8 +55,8 @@
           "value": "Mr",
           "label": "Mr",
           "rect": [
-            0.342,
-            0.365,
+            0.252,
+            0.371,
             0.035,
             0.026
           ],
@@ -66,8 +66,8 @@
           "value": "Mrs",
           "label": "Mrs",
           "rect": [
-            0.384,
-            0.365,
+            0.294,
+            0.371,
             0.042,
             0.026
           ],
@@ -77,8 +77,8 @@
           "value": "Miss",
           "label": "Miss",
           "rect": [
-            0.432,
-            0.365,
+            0.342,
+            0.371,
             0.048,
             0.026
           ],
@@ -88,8 +88,8 @@
           "value": "Others",
           "label": "Others",
           "rect": [
-            0.487,
-            0.365,
+            0.397,
+            0.371,
             0.066,
             0.026
           ],
@@ -889,8 +889,8 @@
       "page": 1,
       "required": true,
       "rect": [
-        0.095,
-        0.705,
+        0.08,
+        0.647,
         0.03,
         0.028
       ],
@@ -919,7 +919,7 @@
       "required": false,
       "rect": [
         0.555,
-        0.785,
+        0.765,
         0.33,
         0.06
       ],
@@ -952,11 +952,11 @@
       "required": false,
       "rect": [
         0.12,
-        0.890352,
+        0.813,
         0.285,
         0.022
       ],
-      "dottedLineY": 0.905,
+      "dottedLineY": 0.828,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
@@ -984,11 +984,11 @@
       "required": false,
       "rect": [
         0.52,
-        0.890352,
+        0.849,
         0.33,
         0.022
       ],
-      "dottedLineY": 0.905,
+      "dottedLineY": 0.864,
       "baselineOffsetPx": 8,
       "fontSize": 44,
       "minFontSize": 22,
