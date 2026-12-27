@@ -35,6 +35,7 @@
       </div>
       <div class="topbar-actions">
         <span class="privacy-pill"><span class="privacy-dot"></span> Browser-only processing</span>
+        <button id="admin-settings-btn" class="btn btn-outline" type="button">Admin Settings</button>
         <button id="lock-btn" class="btn btn-quiet" type="button">Lock</button>
       </div>
     </header>
@@ -49,6 +50,34 @@
         <div class="library-count"><strong id="certificate-count">4</strong><span>certificates available</span></div>
       </section>
       <section id="certificate-grid" class="certificate-grid" aria-label="Certificate templates"></section>
+      <section id="admin-settings-panel" class="panel hidden" aria-labelledby="admin-settings-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2 id="admin-settings-title">Certificate Management</h2>
+          </div>
+          <button id="close-admin-settings" class="btn btn-quiet" type="button">Close</button>
+        </div>
+        <p class="muted">Manage which repository certificates are available in this software. Removing a certificate here never deletes its repository files.</p>
+        <div class="admin-summary">
+          <div><strong id="repository-certificate-count">0</strong><span>Repository certificates</span></div>
+          <div><strong id="allotted-certificate-count">0</strong><span>Allotted to software</span></div>
+        </div>
+        <div class="admin-certificate-columns">
+          <section>
+            <h3>Repository catalogue</h3>
+            <p class="muted small-text">Certificates stored in the repository.</p>
+            <div id="repository-certificate-list" class="admin-certificate-list"></div>
+          </section>
+          <section>
+            <h3>Allotted certificates</h3>
+            <p class="muted small-text">Only these certificates appear on the home screen.</p>
+            <div id="allotted-certificate-list" class="admin-certificate-list"></div>
+          </section>
+        </div>
+        <p id="certificate-management-status" class="muted small-text" role="status" aria-live="polite"></p>
+        <p class="security-note">Allotment settings are stored in this browser only. They do not sync to other devices.</p>
+      </section>
       <div class="notice-card">
         <div class="notice-icon">i</div>
         <div>
