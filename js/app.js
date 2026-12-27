@@ -6,8 +6,8 @@
   const DEFAULT_MULTILINE_BASELINE = 0.55;
   const MIN_FONT_SIZE = 10;
 
-  // Only certificates with uploaded page images and field configurations are active.
-  const CERTIFICATES = [
+  // Repository catalogue is separate from the browser's allotted list.
+  const REPOSITORY_CERTIFICATES = [
     {
       id: 'caste-certificate',
       title: 'Caste Certificate',
@@ -27,8 +27,106 @@
       folder: 'gorkha',
       imageFiles: ['gorkha1.jpg', 'gorkha2.jpg'],
       icon: 'GC'
+    },
+    {
+      id: 'delayed-birth-certificate',
+      title: 'Delayed Birth Certificate',
+      subtitle: 'District Administration',
+      description: 'Application for Permission for Delayed Birth Certificate',
+      pages: 2,
+      folder: 'pdbr',
+      configFile: 'fields-pdbr.json',
+      imageFiles: ['pdbr1.jpg', 'pdbr2.jpg'],
+      icon: 'DB'
+    },
+    {
+      id: 'prc-higher-education',
+      title: 'Permanent Residence Certificate',
+      subtitle: 'For Higher Education',
+      description: 'Application for Permanent Residence Certificate for Higher Education',
+      pages: 3,
+      folder: 'prc',
+      imageFiles: ['prc1.jpg', 'prc2.jpg', 'prc3.jpg'],
+      icon: 'PR'
     }
   ];
+
+  const CERTIFICATE_STORAGE_KEY = 'cfs-allotted-certificates-v1';
+  const DEFAULT_ALLOTTED_CERTIFICATES = ['caste-certificate', 'gorkha-community-certificate'];
+  let CERTIFICATES = loadAllottedCertificates();
+
+  function loadAllottedCertificates() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CERTIFICATE_STORAGE_KEY) || 'null');
+      const ids = Array.isArray(saved) ? saved : DEFAULT_ALLOTTED_CERTIFICATES;
+      return REPOSITORY_CERTIFICATES.filter((cert) => ids.includes(cert.id));
+    } catch (error) {
+      console.warn('Certificate allotment settings could not be loaded.', error);
+      return REPOSITORY_CERTIFICATES.filter((cert) => DEFAULT_ALLOTTED_CERTIFICATES.includes(cert.id));
+    }
+  }
+
+  function saveAllottedCertificates() {
+    localStorage.setItem(CERTIFICATE_STORAGE_KEY, JSON.stringify(CERTIFICATES.map((cert) => cert.id)));
+  }
+
+  function renderAdminCertificateManagement() {
+    const repositoryCount = el('repository-certificate-count');
+    if (!repositoryCount) return;
+    const allottedIds = new Set(CERTIFICATES.map((cert) => cert.id));
+    setText('repository-certificate-count', REPOSITORY_CERTIFICATES.length);
+    setText('allotted-certificate-count', CERTIFICATES.length);
+
+    el('repository-certificate-list').innerHTML = REPOSITORY_CERTIFICATES.map((cert) => {
+      const isAllotted = allottedIds.has(cert.id);
+      return `<div class="admin-certificate-item">
+        <div><strong>${escapeHtml(cert.title)}</strong><small>${cert.pages} pages · ${isAllotted ? 'Allotted' : 'In repository'}</small></div>
+        <button class="btn btn-small ${isAllotted ? 'btn-quiet' : 'btn-primary'}" type="button" data-allot-cert="${escapeHtml(cert.id)}" ${isAllotted ? 'disabled' : ''}>${isAllotted ? 'Allotted' : 'Allot'}</button>
+      </div>`;
+    }).join('');
+
+    el('allotted-certificate-list').innerHTML = CERTIFICATES.length ? CERTIFICATES.map((cert) => `
+      <div class="admin-certificate-item">
+        <div><strong>${escapeHtml(cert.title)}</strong><small>${cert.pages} pages · Active on home screen</small></div>
+        <button class="btn btn-small btn-outline" type="button" data-remove-cert="${escapeHtml(cert.id)}">Remove</button>
+      </div>
+    `).join('') : '<p class="muted small-text">No certificates allotted. Allot one from the repository catalogue.</p>';
+
+    el('repository-certificate-list').querySelectorAll('[data-allot-cert]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const cert = REPOSITORY_CERTIFICATES.find((item) => item.id === button.dataset.allotCert);
+        if (!cert || CERTIFICATES.some((item) => item.id === cert.id)) return;
+        CERTIFICATES = [...CERTIFICATES, cert];
+        saveAllottedCertificates();
+        renderLibrary();
+        renderAdminCertificateManagement();
+        setText('certificate-management-status', cert.title + ' allotted successfully.');
+      });
+    });
+
+    el('allotted-certificate-list').querySelectorAll('[data-remove-cert]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const cert = CERTIFICATES.find((item) => item.id === button.dataset.removeCert);
+        if (!cert || !confirm('Remove ' + cert.title + ' from the software? Its repository files will remain unchanged.')) return;
+        CERTIFICATES = CERTIFICATES.filter((item) => item.id !== cert.id);
+        saveAllottedCertificates();
+        renderLibrary();
+        renderAdminCertificateManagement();
+        setText('certificate-management-status', cert.title + ' removed from the software. Repository copy is unchanged.');
+      });
+    });
+  }
+
+  el('admin-settings-btn')?.addEventListener('click', () => {
+    el('dashboard').classList.add('hidden');
+    el('admin-settings-panel').classList.remove('hidden');
+    renderAdminCertificateManagement();
+  });
+
+  el('close-admin-settings')?.addEventListener('click', () => {
+    el('admin-settings-panel').classList.add('hidden');
+    el('dashboard').classList.remove('hidden');
+  });
 
   const el = (id) => document.getElementById(id);
   const state = {
@@ -130,7 +228,7 @@
 
     try {
       const [configResponse, ...imageResponses] = await Promise.all([
-        fetch(`${ROOT}${cert.folder}/fields.json`, { cache: 'no-cache' }),
+        fetch(`${ROOT}${cert.folder}/${cert.configFile || 'fields.json'}`, { cache: 'no-cache' }),
         ...cert.imageFiles.map((filename) => loadImage(`${ROOT}${cert.folder}/${filename}`))
       ]);
 
@@ -1005,6 +1103,7 @@
 
   // -------------------- Initial state --------------------
   renderLibrary();
+  renderAdminCertificateManagement();
   if (!window.APP_CONFIG?.accessPin) {
     setText('pin-error', 'Owner setup required: set your own PIN in js/config.js before publishing.');
   }
