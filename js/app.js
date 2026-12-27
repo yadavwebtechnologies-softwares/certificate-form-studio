@@ -517,6 +517,18 @@ const fieldManager = createFieldManager({
 
 function handleFieldValueChange(fieldId, value) {
   state.formValues[fieldId] = value;
+
+  // If any signature field links to this field, re-derive the
+  // typed signature (drawn signatures remain unaffected).
+  if (state.certificate && !state.signatureDataUrl) {
+    const hasLinked = state.certificate.fields.some(
+      (f) => f.type === "signature" && f.linkToField === fieldId
+    );
+    if (hasLinked) {
+      syncSignatureToFields();
+    }
+  }
+
   debouncedSaveForm();
   debouncedRender();
 }
@@ -653,7 +665,19 @@ function syncSignatureToFields() {
   if (sigFields.length === 0) return;
 
   for (const field of sigFields) {
-    const newVal = state.signatureEnabled ? state.signatureDataUrl : "";
+    let newVal = "";
+
+    if (state.signatureEnabled && state.signatureDataUrl) {
+      // Drawn / uploaded signature takes priority.
+      newVal = state.signatureDataUrl;
+    } else if (state.signatureEnabled && field.linkToField) {
+      // Typed signature: derive from the linked field.
+      const linked = state.formValues[field.linkToField];
+      if (typeof linked === "string" && linked.trim() !== "") {
+        newVal = linked.trim();
+      }
+    }
+
     state.formValues[field.id] = newVal;
     fieldManager.setValue(field.id, newVal);
   }
@@ -672,13 +696,7 @@ function handleSignatureSave(dataUrl) {
   } else {
     state.signatureDataUrl = "";
     storage.clearSignature(state.certificate.id);
-    const sigFields = state.certificate.fields.filter(
-      (f) => f.type === "signature"
-    );
-    for (const field of sigFields) {
-      state.formValues[field.id] = "";
-      fieldManager.setValue(field.id, "");
-    }
+    syncSignatureToFields();
     setStatus("Signature cleared.", "success");
   }
 
@@ -775,17 +793,10 @@ async function loadCertificate(descriptor) {
       state.pageOverrides[i] = fields;
     }
 
-    // Auto-populate signature fields on load if signature-enabled.
-    if (state.signatureEnabled && state.signatureDataUrl) {
-      for (const field of cert.fields) {
-        if (
-          field.type === "signature" &&
-          !state.formValues[field.id]
-        ) {
-          state.formValues[field.id] = state.signatureDataUrl;
-        }
-      }
-    }
+    // Ensure signature fields reflect current state on load.
+    // Drawn signature takes priority; typed signature derives
+    // from linkToField when no drawn signature exists.
+    syncSignatureToFields();
 
     // Update UI
     updateCertificateMeta();
@@ -1046,17 +1057,10 @@ async function handleClearFormData() {
   state.formValues = {};
   state.signatureDataUrl = "";
   storage.clearSignature(state.certificate.id);
+  syncSignatureToFields();
 
-  // Reset any visible signature storage bound to fields
-  const sigFields = state.certificate.fields.filter(
-    (f) => f.type === "signature"
-  );
-  for (const field of sigFields) {
-    state.formValues[field.id] = "";
-  }
-
-  renderFieldList();
-  setStatus("Form data cleared.", "success");
+  debouncedSaveForm();
+  setStatus("Signature cleared.", "success");
   renderPreview();
 }
 
