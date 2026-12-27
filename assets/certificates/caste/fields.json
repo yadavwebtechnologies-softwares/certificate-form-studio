@@ -1,51 +1,56 @@
 {
   "_notes": [
-    "Caste Certificate — Government of Assam. v7 (final calibration).",
+    "Caste Certificate — Government of Assam. v5.",
     "",
-    "Both pages: 1447 x 2048 px, A4 portrait.",
-    "Page 1: page-1.jpg — Page 2: page-2.jpg.",
+    "Page 1 (page-1.jpg): recalibrated from the supplied dimension and placement report; native image size 1447x2048.",
+    "Page 2 (page-2.jpg): retained from v4 without coordinate changes; native image size 1447x2048.",
     "",
-    "Coordinate method:",
-    "  All page 1 and page 2 text fields use baseline='bottom',",
-    "  fontSize=44, lineHeight=1.25, height=0.022.",
-    "  Text baseline lands at rect.y + rect.h - 0.0113 = rect.y + 0.01126",
-    "  so rect.y = dottedY - 0.0113.",
+    "Page 1 measurement method:",
+    "  Report Y values are dotted-line positions, not rectangle-top positions.",
+    "  Target text baseline is 8px above the dotted line.",
+    "  With rect height 0.022, fontSize 44, lineHeight 1.25, and renderer bottom-baseline formula:",
+    "    baselinePx = rectY*2048 + rectHeightPx - 22",
+    "    rectY = dottedY - ((8 + 0.022*2048 - 22) / 2048)",
+    "  The resulting normalized rect Y offset is approximately 0.015164.",
+    "  Page 1 writing-field height is 0.022; baseline is bottom; lineHeight is explicitly 1.25.",
     "",
-    "Page 1 changes from v6:",
-    "  applicant_name: x 0.585 -> 0.632, w 0.300 -> 0.248 (per report).",
-    "  applicant_name_line2: y recomputed from 0.4028 -> rect.y 0.3915.",
-    "  father_name: dotted 0.5972 -> 0.5967 -> rect.y 0.5854.",
-    "  epic_no:     dotted 0.6831 -> 0.6826 -> rect.y 0.6713.",
-    "  address_line_1: dotted 0.8115 -> 0.8110 -> rect.y 0.7997.",
-    "  address_line_2: dotted 0.8545 -> 0.8540 -> rect.y 0.8427.",
-    "  All other page 1 fields: unchanged from v5 math.",
+    "Applicant name:",
+    "  applicant_name is row 1: x 0.632, width 0.248, dottedY 0.3657.",
+    "  applicant_name_line2 is optional row 2: x 0.456, width 0.424, dottedY 0.4028.",
+    "  applicant_name retains its existing ID for the signature link. The continuation row is separate.",
     "",
-    "Page 1 common X for text fields: 0.463 (was 0.453).",
-    "Page 1 common width: 0.417 (was 0.432).",
-    "",
-    "Declaration checkbox: preserved from v4 (passed your earlier test).",
-    "Signature: placeholder coords — verify in Placement panel.",
-    "Signature links to applicant_name (typed signature with Caveat 72px).",
-    "",
-    "Dimension fix: page 1 declared 1447x2048 (was 2480x3508 in v6)",
-    "to match the actual image and your measurement report."
+    "Remaining Page 1 dotted Y measurements are taken directly from the supplied report.",
+    "Application For and Applicant Title choice overlays retained unchanged because the report gives no replacement tick-box coordinates.",
+    "All Page 2 field rectangles, declaration checkbox and signature settings are preserved from v4."
   ],
   "id": "caste",
   "name": "Caste Certificate",
-  "version": 7,
+  "version": 5,
   "pages": [
-    { "width": 1447, "height": 2048, "image": "page-1.jpg" },
-    { "width": 1447, "height": 2048, "image": "page-2.jpg" }
+    {
+      "width": 1447,
+      "height": 2048,
+      "image": "page-1.jpg"
+    },
+    {
+      "width": 1447,
+      "height": 2048,
+      "image": "page-2.jpg"
+    }
   ],
   "fields": [
-
     {
       "id": "application_for",
       "label": "Application For (SC / ST(H) / ST(P) / OBC / MOBC)",
       "type": "choice",
       "page": 0,
       "required": true,
-      "rect": [0.305, 0.275, 0.320, 0.030],
+      "rect": [
+        0.305,
+        0.275,
+        0.32,
+        0.03
+      ],
       "fontSize": 40,
       "minFontSize": 20,
       "maxFontSize": 60,
@@ -58,21 +63,75 @@
       "markType": "tick",
       "visible": true,
       "options": [
-        { "value": "SC",    "label": "SC",    "rect": [0.3075, 0.275, 0.032, 0.030], "markType": "tick" },
-        { "value": "ST(H)", "label": "ST(H)", "rect": [0.347,  0.275, 0.072, 0.030], "markType": "tick" },
-        { "value": "ST(P)", "label": "ST(P)", "rect": [0.427,  0.275, 0.072, 0.030], "markType": "tick" },
-        { "value": "OBC",   "label": "OBC",   "rect": [0.5075, 0.275, 0.045, 0.030], "markType": "tick" },
-        { "value": "MOBC",  "label": "MOBC",  "rect": [0.559,  0.275, 0.062, 0.030], "markType": "tick" }
+        {
+          "value": "SC",
+          "label": "SC",
+          "rect": [
+            0.3075,
+            0.275,
+            0.032,
+            0.03
+          ],
+          "markType": "tick"
+        },
+        {
+          "value": "ST(H)",
+          "label": "ST(H)",
+          "rect": [
+            0.347,
+            0.275,
+            0.072,
+            0.03
+          ],
+          "markType": "tick"
+        },
+        {
+          "value": "ST(P)",
+          "label": "ST(P)",
+          "rect": [
+            0.427,
+            0.275,
+            0.072,
+            0.03
+          ],
+          "markType": "tick"
+        },
+        {
+          "value": "OBC",
+          "label": "OBC",
+          "rect": [
+            0.5075,
+            0.275,
+            0.045,
+            0.03
+          ],
+          "markType": "tick"
+        },
+        {
+          "value": "MOBC",
+          "label": "MOBC",
+          "rect": [
+            0.559,
+            0.275,
+            0.062,
+            0.03
+          ],
+          "markType": "tick"
+        }
       ]
     },
-
     {
       "id": "applicant_title",
       "label": "Applicant's Title (Mr / Mrs / Miss / Others)",
       "type": "choice",
       "page": 0,
       "required": false,
-      "rect": [0.462, 0.365, 0.192, 0.016],
+      "rect": [
+        0.462,
+        0.33,
+        0.2,
+        0.03
+      ],
       "fontSize": 40,
       "minFontSize": 20,
       "maxFontSize": 60,
@@ -85,20 +144,64 @@
       "markType": "tick",
       "visible": true,
       "options": [
-        { "value": "Mr",     "label": "Mr",     "rect": [0.462, 0.365, 0.032, 0.016], "markType": "tick" },
-        { "value": "Mrs",    "label": "Mrs",    "rect": [0.498, 0.365, 0.040, 0.016], "markType": "tick" },
-        { "value": "Miss",   "label": "Miss",   "rect": [0.542, 0.365, 0.045, 0.016], "markType": "tick" },
-        { "value": "Others", "label": "Others", "rect": [0.590, 0.365, 0.062, 0.016], "markType": "tick" }
+        {
+          "value": "Mr",
+          "label": "Mr",
+          "rect": [
+            0.462,
+            0.33,
+            0.032,
+            0.03
+          ],
+          "markType": "tick"
+        },
+        {
+          "value": "Mrs",
+          "label": "Mrs",
+          "rect": [
+            0.498,
+            0.33,
+            0.04,
+            0.03
+          ],
+          "markType": "tick"
+        },
+        {
+          "value": "Miss",
+          "label": "Miss",
+          "rect": [
+            0.542,
+            0.33,
+            0.045,
+            0.03
+          ],
+          "markType": "tick"
+        },
+        {
+          "value": "Others",
+          "label": "Others",
+          "rect": [
+            0.59,
+            0.33,
+            0.062,
+            0.03
+          ],
+          "markType": "tick"
+        }
       ]
     },
-
     {
       "id": "applicant_name",
-      "label": "Applicant's Name (Line 1)",
+      "label": "Applicant's Name",
       "type": "text",
       "page": 0,
       "required": true,
-      "rect": [0.632, 0.3544, 0.248, 0.022],
+      "rect": [
+        0.632,
+        0.350536,
+        0.248,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -108,18 +211,23 @@
       "textAlign": "left",
       "baseline": "bottom",
       "multiline": false,
-      "maxLength": 60,
-      "placeholder": "Full name (starts after printed title)",
-      "visible": true
+      "maxLength": 80,
+      "placeholder": "Full name as per documents",
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "applicant_name_line2",
-      "label": "Applicant's Name (Line 2 — continuation)",
+      "label": "Applicant's Name (Continuation)",
       "type": "text",
       "page": 0,
       "required": false,
-      "rect": [0.456, 0.3915, 0.424, 0.022],
+      "rect": [
+        0.456,
+        0.387636,
+        0.424,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -130,17 +238,22 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 60,
-      "placeholder": "Optional continuation if name is long",
-      "visible": true
+      "placeholder": "Optional continuation of applicant name",
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "mobile_no",
       "label": "Applicant's Mobile No",
       "type": "text",
       "page": 0,
       "required": true,
-      "rect": [0.463, 0.4140, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.410136,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -152,16 +265,21 @@
       "multiline": false,
       "maxLength": 15,
       "placeholder": "10-digit mobile number",
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "date_of_birth",
       "label": "Date of Birth",
       "type": "text",
       "page": 0,
       "required": true,
-      "rect": [0.463, 0.4570, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.453136,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -173,16 +291,21 @@
       "multiline": false,
       "maxLength": 12,
       "placeholder": "DD/MM/YYYY",
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "caste_tribe_community",
       "label": "Applicant's Caste / Tribe / Community",
       "type": "text",
       "page": 0,
       "required": true,
-      "rect": [0.463, 0.5160, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.512136,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -193,16 +316,21 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "sub_category",
       "label": "Sub-Category",
       "type": "text",
       "page": 0,
       "required": false,
-      "rect": [0.463, 0.5429, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.539036,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -213,16 +341,21 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "father_name",
       "label": "Father's Name",
       "type": "text",
       "page": 0,
       "required": true,
-      "rect": [0.463, 0.5854, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.581536,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -233,16 +366,21 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "mother_name",
       "label": "Mother's Name",
       "type": "text",
       "page": 0,
       "required": true,
-      "rect": [0.463, 0.6283, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.624436,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -253,16 +391,21 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "epic_no",
-      "label": "EPIC Number",
+      "label": "EPIC No",
       "type": "text",
       "page": 0,
       "required": false,
-      "rect": [0.463, 0.6713, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.667436,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -273,16 +416,21 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 15,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "email",
       "label": "Email",
       "type": "email",
       "page": 0,
       "required": false,
-      "rect": [0.463, 0.7143, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.710436,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -293,16 +441,21 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "address_line_1",
       "label": "Address Line 1",
       "type": "text",
       "page": 0,
       "required": false,
-      "rect": [0.463, 0.7997, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.795836,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -313,16 +466,21 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "address_line_2",
       "label": "Address Line 2",
       "type": "text",
       "page": 0,
       "required": false,
-      "rect": [0.463, 0.8427, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.838836,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -333,16 +491,21 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "state",
       "label": "State",
       "type": "text",
       "page": 0,
       "required": true,
-      "rect": [0.463, 0.8857, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.881836,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -354,16 +517,21 @@
       "multiline": false,
       "maxLength": 40,
       "defaultValue": "Assam",
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "district",
       "label": "District",
       "type": "text",
       "page": 0,
       "required": true,
-      "rect": [0.463, 0.9125, 0.417, 0.022],
+      "rect": [
+        0.463,
+        0.908636,
+        0.417,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -374,16 +542,21 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 40,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
-
     {
       "id": "subdivision",
       "label": "Subdivision",
       "type": "text",
       "page": 1,
       "required": true,
-      "rect": [0.453, 0.0741, 0.422, 0.022],
+      "rect": [
+        0.453,
+        0.0741,
+        0.422,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -396,14 +569,18 @@
       "maxLength": 60,
       "visible": true
     },
-
     {
       "id": "circle_office",
       "label": "Circle Office",
       "type": "text",
       "page": 1,
       "required": true,
-      "rect": [0.453, 0.1005, 0.422, 0.022],
+      "rect": [
+        0.453,
+        0.1005,
+        0.422,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -416,14 +593,18 @@
       "maxLength": 60,
       "visible": true
     },
-
     {
       "id": "mouza",
       "label": "Mouza",
       "type": "text",
       "page": 1,
       "required": true,
-      "rect": [0.453, 0.1269, 0.422, 0.022],
+      "rect": [
+        0.453,
+        0.1269,
+        0.422,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -436,14 +617,18 @@
       "maxLength": 60,
       "visible": true
     },
-
     {
       "id": "village",
       "label": "Village",
       "type": "text",
       "page": 1,
       "required": true,
-      "rect": [0.453, 0.1537, 0.422, 0.022],
+      "rect": [
+        0.453,
+        0.1537,
+        0.422,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -456,14 +641,18 @@
       "maxLength": 60,
       "visible": true
     },
-
     {
       "id": "police",
       "label": "Police",
       "type": "text",
       "page": 1,
       "required": true,
-      "rect": [0.453, 0.1801, 0.422, 0.022],
+      "rect": [
+        0.453,
+        0.1801,
+        0.422,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -476,14 +665,18 @@
       "maxLength": 60,
       "visible": true
     },
-
     {
       "id": "post_office",
       "label": "Post Office",
       "type": "text",
       "page": 1,
       "required": true,
-      "rect": [0.453, 0.2065, 0.422, 0.022],
+      "rect": [
+        0.453,
+        0.2065,
+        0.422,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -496,14 +689,18 @@
       "maxLength": 60,
       "visible": true
     },
-
     {
       "id": "pin_code",
       "label": "Pin Code",
       "type": "text",
       "page": 1,
       "required": true,
-      "rect": [0.453, 0.2328, 0.422, 0.022],
+      "rect": [
+        0.453,
+        0.2328,
+        0.422,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -517,14 +714,18 @@
       "placeholder": "6-digit PIN",
       "visible": true
     },
-
     {
       "id": "declaration",
       "label": "Declaration (I hereby declare that the information given above are true and correct)",
       "type": "checkbox",
       "page": 1,
       "required": true,
-      "rect": [0.092, 0.610, 0.030, 0.028],
+      "rect": [
+        0.092,
+        0.61,
+        0.03,
+        0.028
+      ],
       "fontSize": 40,
       "minFontSize": 20,
       "maxFontSize": 60,
@@ -537,14 +738,18 @@
       "markType": "tick",
       "visible": true
     },
-
     {
       "id": "date",
       "label": "Date",
       "type": "text",
       "page": 1,
       "required": false,
-      "rect": [0.156, 0.7621, 0.190, 0.022],
+      "rect": [
+        0.156,
+        0.7621,
+        0.19,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -558,14 +763,18 @@
       "placeholder": "DD/MM/YYYY",
       "visible": true
     },
-
     {
       "id": "place",
       "label": "Place",
       "type": "text",
       "page": 1,
       "required": false,
-      "rect": [0.156, 0.7992, 0.190, 0.022],
+      "rect": [
+        0.156,
+        0.7992,
+        0.19,
+        0.022
+      ],
       "fontSize": 44,
       "minFontSize": 22,
       "maxFontSize": 80,
@@ -578,14 +787,18 @@
       "maxLength": 60,
       "visible": true
     },
-
     {
       "id": "signature",
       "label": "Signature of Applicant",
       "type": "signature",
       "page": 1,
       "required": false,
-      "rect": [0.580, 0.705, 0.280, 0.060],
+      "rect": [
+        0.58,
+        0.705,
+        0.28,
+        0.06
+      ],
       "fontSize": 40,
       "minFontSize": 20,
       "maxFontSize": 60,
@@ -602,6 +815,5 @@
       "typedFontWeight": 400,
       "typedFontColor": "#1b2a4a"
     }
-
   ]
 }
