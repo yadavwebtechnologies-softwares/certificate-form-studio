@@ -1,0 +1,519 @@
+{
+  "certificateId": "gorkha-community-certificate",
+  "title": "Gorkha Community Certificate",
+  "pageCount": 2,
+  "coordinateSystem": "normalized-0-to-1",
+  "notes": "Gorkha Community Certificate configuration compatible with the current app.js renderer. All text positions use field-level baseline ratios (0 to 1), independent for each field. Original page images are 1447x2048 pixels. Applicant Name supports its two original writing lines. Address Line 1 supports three original lines and Address Line 2 supports two original lines. Supporting-document instructions and the unlabeled dotted line at the top of page 2 remain static and are not input fields. All software input fields are optional. Fine-tune individual fields in Adjust Placement after checking the live preview at actual page scale. Original source images must never be modified.",
+  "fields": [
+    {
+      "id": "salutation",
+      "label": "Applicant salutation",
+      "section": "Applicant Details",
+      "type": "choice",
+      "page": 1,
+      "options": [
+        "Mr",
+        "Mrs",
+        "Miss",
+        "Others"
+      ],
+      "anchors": {
+        "Mr": {
+          "x": 0.285,
+          "y": 0.382,
+          "w": 0.025,
+          "h": 0.018
+        },
+        "Mrs": {
+          "x": 0.317,
+          "y": 0.382,
+          "w": 0.03,
+          "h": 0.018
+        },
+        "Miss": {
+          "x": 0.351,
+          "y": 0.382,
+          "w": 0.032,
+          "h": 0.018
+        },
+        "Others": {
+          "x": 0.395,
+          "y": 0.382,
+          "w": 0.055,
+          "h": 0.018
+        }
+      }
+    },
+    {
+      "id": "applicant_name",
+      "label": "Applicant's Name",
+      "section": "Applicant Details",
+      "type": "textarea",
+      "page": 1,
+      "rect": [
+        0.458189,
+        0.380859,
+        0.421562,
+        0.070801
+      ],
+      "fontSize": 27,
+      "minFontSize": 12,
+      "maxFontSize": 30,
+      "baseline": 0.1862,
+      "textAlign": "left",
+      "lineHeight": 2.47,
+      "maxLines": 2
+    },
+    {
+      "id": "mobile_number",
+      "label": "Applicant's Mobile Number",
+      "section": "Applicant Details",
+      "type": "number",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.445801,
+        0.425017,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "gender",
+      "label": "Applicant's Gender",
+      "section": "Applicant Details",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.489746,
+        0.425017,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "date_of_birth",
+      "label": "Date of Birth",
+      "section": "Applicant Details",
+      "type": "date",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.524414,
+        0.425017,
+        0.021484
+      ],
+      "format": "dd/mm/yyyy",
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "father_name",
+      "label": "Father's Name",
+      "section": "Family Details",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.557129,
+        0.425017,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "mother_name",
+      "label": "Mother's Name",
+      "section": "Family Details",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.589844,
+        0.425017,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "epic_number",
+      "label": "EPIC Number",
+      "section": "Additional Details",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.622559,
+        0.425017,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "pan",
+      "label": "PAN",
+      "section": "Additional Details",
+      "type": "text",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.655273,
+        0.425017,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "section": "Additional Details",
+      "type": "email",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.687988,
+        0.425017,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "address_line_1",
+      "label": "Address Line 1",
+      "section": "Address",
+      "type": "textarea",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.770996,
+        0.425017,
+        0.107
+      ],
+      "fontSize": 24,
+      "minFontSize": 11,
+      "maxFontSize": 27,
+      "baseline": 0.1369,
+      "textAlign": "left",
+      "lineHeight": 2.77,
+      "maxLines": 3
+    },
+    {
+      "id": "address_line_2",
+      "label": "Address Line 2",
+      "section": "Address",
+      "type": "textarea",
+      "page": 1,
+      "rect": [
+        0.454734,
+        0.868652,
+        0.425017,
+        0.070801
+      ],
+      "fontSize": 24,
+      "minFontSize": 11,
+      "maxFontSize": 27,
+      "baseline": 0.1931,
+      "textAlign": "left",
+      "lineHeight": 2.77,
+      "maxLines": 2
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.454734,
+        0.112793,
+        0.421562,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "district",
+      "label": "District",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.454734,
+        0.178223,
+        0.421562,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "subdivision",
+      "label": "Subdivision",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.454734,
+        0.210938,
+        0.421562,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "circle_office",
+      "label": "Circle Office",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.454734,
+        0.243652,
+        0.421562,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "mouza",
+      "label": "Mouza",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.454734,
+        0.276367,
+        0.421562,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "village",
+      "label": "Village",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.454734,
+        0.309082,
+        0.421562,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "police_station",
+      "label": "Police Station",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.454734,
+        0.341797,
+        0.421562,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "post_office",
+      "label": "Post Office",
+      "section": "Locality Details",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.454734,
+        0.374512,
+        0.421562,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "pin_code",
+      "label": "PIN Code",
+      "section": "Locality Details",
+      "type": "number",
+      "page": 2,
+      "rect": [
+        0.454734,
+        0.407715,
+        0.421562,
+        0.021484
+      ],
+      "fontSize": 25,
+      "minFontSize": 11,
+      "maxFontSize": 29,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "declaration",
+      "label": "Declaration confirmed",
+      "section": "Declaration",
+      "type": "checkbox",
+      "page": 2,
+      "anchors": {
+        "checked": {
+          "x": 0.095,
+          "y": 0.665,
+          "w": 0.025,
+          "h": 0.022
+        }
+      }
+    },
+    {
+      "id": "application_date",
+      "label": "Date",
+      "section": "Date and Signature",
+      "type": "date",
+      "page": 2,
+      "rect": [
+        0.154803,
+        0.759277,
+        0.230131,
+        0.021484
+      ],
+      "format": "dd/mm/yyyy",
+      "fontSize": 24,
+      "minFontSize": 11,
+      "maxFontSize": 28,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "place",
+      "label": "Place",
+      "section": "Date and Signature",
+      "type": "text",
+      "page": 2,
+      "rect": [
+        0.154803,
+        0.79834,
+        0.230131,
+        0.021484
+      ],
+      "fontSize": 24,
+      "minFontSize": 11,
+      "maxFontSize": 28,
+      "baseline": 0.6364,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "applicant_signature_name",
+      "label": "Applicant name above signature label",
+      "section": "Date and Signature",
+      "type": "derived",
+      "page": 2,
+      "rect": [
+        0.599862,
+        0.737305,
+        0.234969,
+        0.020508
+      ],
+      "derivedFrom": "applicant_name",
+      "fontSize": 22,
+      "minFontSize": 11,
+      "maxFontSize": 26,
+      "baseline": 0.6429,
+      "textAlign": "left",
+      "maxLines": 1
+    },
+    {
+      "id": "applicant_signature",
+      "label": "Applicant's actual signature",
+      "section": "Date and Signature",
+      "type": "signature",
+      "page": 2,
+      "rect": [
+        0.590187,
+        0.704102,
+        0.250173,
+        0.044922
+      ]
+    }
+  ]
+}
