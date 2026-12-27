@@ -21,8 +21,17 @@
     "The referenced fields.json must be reachable from the deployed site.",
     "See assets/certificates/<id>/fields.json for the field-schema shape.",
     "",
-    "NO certificates are registered yet — add the first entry once the",
-    "original form images have been supplied and inspected."
+    "REGISTERED CERTIFICATES:",
+    "  gorkha — Gorkha Certificate (2 pages, page-1.jpg + page-2.jpg, 1447x2048)",
+    "  caste  — Caste Certificate  (2 pages, page-1.jpg + page-2.jpg, 1447x2048)",
+    "",
+    "TO ADD A NEW CERTIFICATE:",
+    "  1. Create assets/certificates/<id>/ with page-1.jpg (and page-2.jpg)",
+    "  2. Add assets/certificates/<id>/fields.json",
+    "  3. Insert a new entry into the \"certificates\" array below.",
+    "     Separate entries with a comma; no comma after the last entry.",
+    "  4. Commit and reload the site — the new certificate appears in the",
+    "     dropdown automatically."
   ],
   "certificates": [
     {
