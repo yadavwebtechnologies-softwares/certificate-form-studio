@@ -175,9 +175,19 @@
   }
 
   // -------------------- PIN gate --------------------
+  const PIN_STORAGE_KEY = 'cfs-access-pin-v1';
+
+  function getConfiguredPin() {
+    try {
+      return localStorage.getItem(PIN_STORAGE_KEY) || window.APP_CONFIG?.accessPin || '';
+    } catch (error) {
+      return window.APP_CONFIG?.accessPin || '';
+    }
+  }
+
   el('pin-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    const configuredPin = window.APP_CONFIG?.accessPin || '';
+    const configuredPin = getConfiguredPin();
 
     if (!configuredPin) {
       setText('pin-error', 'Owner setup required: edit accessPin in js/config.js before deployment.');
@@ -192,6 +202,35 @@
     } else {
       setText('pin-error', 'Incorrect PIN. Please try again.');
       el('pin-input').select();
+    }
+  });
+
+  el('admin-pin-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const currentPin = el('current-admin-pin').value;
+    const newPin = el('new-admin-pin').value;
+    const confirmPin = el('confirm-admin-pin').value;
+    const status = el('admin-pin-status');
+
+    if (currentPin !== getConfiguredPin()) {
+      status.textContent = 'Current PIN is incorrect.';
+      return;
+    }
+    if (newPin.length < 4) {
+      status.textContent = 'New PIN must contain at least 4 characters.';
+      return;
+    }
+    if (newPin !== confirmPin) {
+      status.textContent = 'New PIN and confirmation do not match.';
+      return;
+    }
+
+    try {
+      localStorage.setItem(PIN_STORAGE_KEY, newPin);
+      el('admin-pin-form').reset();
+      status.textContent = 'PIN updated successfully. The new PIN is effective immediately.';
+    } catch (error) {
+      status.textContent = 'Could not save the PIN in this browser. Check browser storage settings.';
     }
   });
 
