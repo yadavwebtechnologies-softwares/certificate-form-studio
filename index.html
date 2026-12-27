@@ -76,6 +76,21 @@
           </section>
         </div>
         <p id="certificate-management-status" class="muted small-text" role="status" aria-live="polite"></p>
+        <section class="admin-security-settings" aria-labelledby="admin-pin-title">
+          <h3 id="admin-pin-title">PIN Access Management</h3>
+          <p class="muted small-text">Change the access PIN for this browser. Existing certificate allotments and saved placement settings will remain unchanged.</p>
+          <form id="admin-pin-form" class="admin-pin-form">
+            <label for="current-admin-pin">Current PIN</label>
+            <input id="current-admin-pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+            <label for="new-admin-pin">New PIN</label>
+            <input id="new-admin-pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" required>
+            <label for="confirm-admin-pin">Confirm new PIN</label>
+            <input id="confirm-admin-pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" required>
+            <button class="btn btn-primary" type="submit">Update PIN</button>
+            <p id="admin-pin-status" class="muted small-text" role="status" aria-live="polite"></p>
+          </form>
+          <p class="security-note">Static-site limitation: a PIN saved in browser storage is a casual access gate, not secure authentication. It applies only in this browser and can be bypassed by someone inspecting the public site.</p>
+        </section>
         <p class="security-note">Allotment settings are stored in this browser only. They do not sync to other devices.</p>
       </section>
       <div class="notice-card">
