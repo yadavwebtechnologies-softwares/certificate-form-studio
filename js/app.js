@@ -1097,7 +1097,7 @@
       if (!raw) return;
       const saved = JSON.parse(raw);
       const isVersioned = saved && typeof saved === 'object' && saved._layoutRevision !== undefined;
-      if (state.certificate.id === 'delayed-birth-certificate' && (!isVersioned || saved._layoutRevision !== state.config.layoutRevision)) {
+      if (['delayed-birth-certificate', 'prc-higher-education'].includes(state.certificate.id) && (!isVersioned || saved._layoutRevision !== state.config.layoutRevision)) {
         localStorage.removeItem(`cfs-layout-${state.certificate.id}`);
         return;
       }
@@ -1127,7 +1127,7 @@
       if (['left', 'center', 'right'].includes(field.textAlign)) item.textAlign = field.textAlign;
       if (Object.keys(item).length) output[field.id] = item;
     });
-    if (state.certificate?.id === 'delayed-birth-certificate') return { _layoutRevision: state.config.layoutRevision, fields: output };
+    if (['delayed-birth-certificate', 'prc-higher-education'].includes(state.certificate?.id)) return { _layoutRevision: state.config.layoutRevision, fields: output };
     return output;
   }
 
