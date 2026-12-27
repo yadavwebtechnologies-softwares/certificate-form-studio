@@ -3,14 +3,14 @@
   "title": "Delayed Birth Certificate",
   "pageCount": 2,
   "coordinateSystem": "normalized-0-to-1",
-  "notes": "Dedicated field map for the supplied two-page Delayed Birth Certificate form. Page 1 is the supplied New Born Address / Supporting Documents sheet (pdbr1.jpg). Page 2 is the supplied District Administration Applicant / New Born Details sheet (pdbr2.jpg). Coordinates are initial visual calibrations based on the supplied page images; verify in live preview and adjust using the app's placement tool. Supporting-document descriptions are printed on the original form and are intentionally not editable overlay fields.",
+  "notes": "Corrected page mapping from the supplied originals: pdbr1.jpg is the Applicant / New Born Details page (page 1); pdbr2.jpg is the New Born Address / Supporting Documents page (page 2). Field coordinates are normalized to their matching original page.",
   "fields": [
     {
       "id": "birth_state",
       "label": "State",
       "section": "New Born Address (Place of Birth)",
       "type": "text",
-      "page": 1,
+      "page": 2,
       "rect": [
         0.285,
         0.157,
@@ -27,7 +27,7 @@
       "label": "District",
       "section": "New Born Address (Place of Birth)",
       "type": "text",
-      "page": 1,
+      "page": 2,
       "rect": [
         0.285,
         0.194,
@@ -44,7 +44,7 @@
       "label": "Sub-Division",
       "section": "New Born Address (Place of Birth)",
       "type": "text",
-      "page": 1,
+      "page": 2,
       "rect": [
         0.345,
         0.231,
@@ -61,7 +61,7 @@
       "label": "Circle Office",
       "section": "New Born Address (Place of Birth)",
       "type": "text",
-      "page": 1,
+      "page": 2,
       "rect": [
         0.345,
         0.267,
@@ -78,7 +78,7 @@
       "label": "Village / Town",
       "section": "New Born Address (Place of Birth)",
       "type": "text",
-      "page": 1,
+      "page": 2,
       "rect": [
         0.345,
         0.303,
@@ -95,7 +95,7 @@
       "label": "PIN Code",
       "section": "New Born Address (Place of Birth)",
       "type": "number",
-      "page": 1,
+      "page": 2,
       "rect": [
         0.345,
         0.339,
@@ -112,7 +112,7 @@
       "label": "Signature of the applicant",
       "section": "Signature",
       "type": "signature",
-      "page": 1,
+      "page": 2,
       "rect": [
         0.635,
         0.638,
@@ -125,7 +125,7 @@
       "label": "Applicant's Name",
       "section": "Applicant's Details",
       "type": "text",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.525,
         0.315,
@@ -142,7 +142,7 @@
       "label": "Mobile Number",
       "section": "Applicant's Details",
       "type": "number",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.525,
         0.351,
@@ -159,7 +159,7 @@
       "label": "Relation with New Born",
       "section": "Applicant's Details",
       "type": "choice",
-      "page": 2,
+      "page": 1,
       "options": [
         "Brother",
         "Sister",
@@ -219,7 +219,7 @@
       "label": "Enter Other Relation (if any)",
       "section": "Applicant's Details",
       "type": "text",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.55,
         0.431,
@@ -236,7 +236,7 @@
       "label": "Name of the New Born",
       "section": "New Born Details",
       "type": "text",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.42,
         0.477,
@@ -253,7 +253,7 @@
       "label": "Date of Birth (dd/mm/yyyy)",
       "section": "New Born Details",
       "type": "date",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.42,
         0.504,
@@ -270,7 +270,7 @@
       "label": "Gender of the New Born",
       "section": "New Born Details",
       "type": "choice",
-      "page": 2,
+      "page": 1,
       "options": [
         "Male",
         "Female"
@@ -295,7 +295,7 @@
       "label": "Father's Name",
       "section": "New Born Details",
       "type": "text",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.525,
         0.558,
@@ -312,7 +312,7 @@
       "label": "Mother's Name",
       "section": "New Born Details",
       "type": "text",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.525,
         0.585,
@@ -329,7 +329,7 @@
       "label": "Place of Birth",
       "section": "New Born Details",
       "type": "choice",
-      "page": 2,
+      "page": 1,
       "options": [
         "Hospital",
         "House",
@@ -361,7 +361,7 @@
       "label": "Name of Hospital",
       "section": "New Born Details",
       "type": "text",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.585,
         0.672,
@@ -378,7 +378,7 @@
       "label": "Address of Home / Hospital",
       "section": "New Born Details",
       "type": "text",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.585,
         0.698,
@@ -395,7 +395,7 @@
       "label": "Other Place of Birth (if any)",
       "section": "New Born Details",
       "type": "text",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.585,
         0.724,
@@ -412,7 +412,7 @@
       "label": "Reason for Being Late",
       "section": "New Born Details",
       "type": "text",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.585,
         0.75,
@@ -429,7 +429,7 @@
       "label": "Signature of the applicant",
       "section": "Signature",
       "type": "signature",
-      "page": 2,
+      "page": 1,
       "rect": [
         0.635,
         0.788,
