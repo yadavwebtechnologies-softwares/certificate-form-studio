@@ -93,7 +93,9 @@ h3 { margin: 0 0 14px; font-size: 13px; color: #526078; text-transform: uppercas
 .position-controls > strong { margin-bottom: 9px; }
 .position-inputs { display: flex; gap: 10px; margin: 8px 0; }
 .position-inputs label { display: grid; gap: 4px; width: 92px; color: #68748a; font-size: 10px; font-weight: 800; }
-.position-inputs input { width: 100%; height: 34px; padding: 0 8px; border: 1px solid #d5def4; border-radius: 8px; background: white; }
+.position-inputs input, .position-inputs select { width: 100%; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid #d5def4; border-radius: 8px; background: white; color: var(--ink); }
+.position-inputs .alignment-control-row { align-items: end; }
+.position-inputs label:has(select[data-text-align]) { width: 150px; }
 
 .workspace-grid { display: grid; grid-template-columns: minmax(340px, .82fr) minmax(510px, 1.18fr); align-items: start; gap: 20px; }
 .panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: 0 5px 22px rgba(22,37,67,.035); }
