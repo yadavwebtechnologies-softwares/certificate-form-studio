@@ -119,14 +119,16 @@
   }
 
   el('admin-settings-btn')?.addEventListener('click', () => {
-    el('dashboard').classList.add('hidden');
+    // Keep the parent dashboard visible because the admin panel is nested inside it.
+    el('dashboard').classList.remove('hidden');
+    el('dashboard').classList.add('admin-settings-open');
     el('admin-settings-panel').classList.remove('hidden');
     renderAdminCertificateManagement();
   });
 
   el('close-admin-settings')?.addEventListener('click', () => {
     el('admin-settings-panel').classList.add('hidden');
-    el('dashboard').classList.remove('hidden');
+    el('dashboard').classList.remove('admin-settings-open');
   });
 
   const state = {
