@@ -1,0 +1,406 @@
+/* =============================================================
+   Certificate Form Studio — css/responsive.css
+   Tablet (<= 1180px), small tablet / large phone (<= 900px),
+   phone (<= 640px) and tiny phone (<= 400px) breakpoints.
+   Loaded after css/styles.css so these rules override base.
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1. TABLET — 1180px and below
+   Narrow the side panels, keep three columns.
+   ------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  :root {
+    --left-w: 280px;
+    --right-w: 280px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .header-actions .btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .placement-grid {
+    gap: 7px 8px;
+  }
+}
+
+/* -------------------------------------------------------------
+   2. SMALL TABLET / LARGE PHONE — 900px and below
+   Collapse to two columns: left panel + preview.
+   The placement panel becomes a right-hand slide-over drawer.
+   ------------------------------------------------------------- */
+@media (max-width: 900px) {
+  body {
+    overflow: auto; /* allow vertical scroll at this size */
+  }
+
+  .app-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .app-layout.placement-hidden {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  /* Placement panel as fixed slide-over drawer */
+  .panel-placement {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    bottom: 0;
+    width: 300px;
+    max-width: 86vw;
+    z-index: 40;
+    border-left: 1px solid var(--border);
+    box-shadow: -8px 0 24px rgba(15, 23, 42, 0.18);
+    transform: translateX(0);
+    transition: transform 200ms ease;
+    display: block !important;
+  }
+
+  .app-layout.placement-hidden .panel-placement {
+    display: block !important;
+    transform: translateX(105%);
+    box-shadow: none;
+  }
+
+  .canvas-stage {
+    padding: 14px;
+  }
+
+  .canvas-toolbar {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+
+  .page-indicator {
+    min-width: 78px;
+    font-size: 11px;
+  }
+
+  .zoom-label {
+    min-width: 40px;
+    font-size: 11px;
+  }
+}
+
+/* -------------------------------------------------------------
+   3. PHONE — 640px and below
+   Single column: everything stacks vertically.
+   Preview gets its own dedicated scroll area.
+   ------------------------------------------------------------- */
+@media (max-width: 640px) {
+  :root {
+    --header-h: 52px;
+  }
+
+  .app-header {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-actions .btn {
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+
+  /* Hide the two export buttons' labels on tiny screens by
+     shortening them via CSS is not possible without markup
+     changes — instead reduce padding so all three still fit. */
+  #btn-export-all {
+    display: none; /* "Export All Pages" available via Export PNG dialog on phones */
+  }
+
+  /* Single-column stack */
+  .app-layout {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+    min-height: 0;
+  }
+
+  .panel-left {
+    flex: 0 0 auto;
+    max-height: 42vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow-y: auto;
+  }
+
+  .panel-main {
+    flex: 1 1 auto;
+    min-height: 46vh;
+  }
+
+  /* Placement panel full-width bottom sheet */
+  .panel-placement {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 62vh;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.22);
+    transform: translateY(0);
+    transition: transform 200ms ease;
+    z-index: 45;
+  }
+
+  .app-layout.placement-hidden .panel-placement {
+    transform: translateY(105%);
+  }
+
+  /* Add a grab handle look at the top of the bottom sheet */
+  .panel-placement::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 6px auto 8px;
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+
+  .panel-title {
+    margin-bottom: 8px;
+  }
+
+  /* Preview canvas — allow pinch/scroll */
+  .canvas-stage {
+    padding: 10px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .preview-canvas {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+  }
+
+  /* Toolbar wraps neatly */
+  .canvas-toolbar {
+    padding: 6px 8px;
+    gap: 4px;
+    row-gap: 6px;
+  }
+
+  .canvas-toolbar .btn {
+    min-height: 32px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .canvas-toolbar .btn-icon {
+    width: 32px;
+    min-width: 32px;
+    font-size: 16px;
+  }
+
+  .toolbar-spacer {
+    display: none;
+  }
+
+  .toolbar-sep {
+    display: none;
+  }
+
+  .page-indicator {
+    min-width: 68px;
+    font-size: 11px;
+  }
+
+  .zoom-label {
+    min-width: 38px;
+    font-size: 11px;
+  }
+
+  .status-bar {
+    font-size: 11px;
+    padding: 5px 10px;
+    min-height: 26px;
+  }
+
+  /* Fields list — tighter */
+  .field-item {
+    padding: 8px;
+  }
+
+  .field-item-label {
+    font-size: 11.5px;
+  }
+
+  /* Modals — near full screen */
+  .modal {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .modal-dialog {
+    max-width: 100%;
+    max-height: calc(100vh - 20px);
+    border-radius: 14px;
+  }
+
+  .modal-body {
+    padding: 14px;
+  }
+
+  .modal-header,
+  .modal-footer {
+    padding: 12px 14px;
+  }
+
+  .modal-footer .btn {
+    flex: 1 1 auto;
+  }
+
+  /* Signature modal — give pad breathing room */
+  .signature-pad-wrap {
+    margin-bottom: 10px;
+  }
+}
+
+/* -------------------------------------------------------------
+   4. TINY PHONE — 400px and below
+   Remove header wordmark, stack header actions.
+   ------------------------------------------------------------- */
+@media (max-width: 400px) {
+  .brand-name {
+    display: none;
+  }
+
+  .app-header {
+    justify-content: space-between;
+  }
+
+  .header-actions .btn {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  .panel-left {
+    max-height: 40vh;
+  }
+
+  .placement-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .align-buttons {
+    gap: 4px;
+  }
+
+  .btn-align {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+}
+
+/* -------------------------------------------------------------
+   5. LANDSCAPE PHONE — short height
+   Give the preview priority; shrink left panel.
+   ------------------------------------------------------------- */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .panel-left {
+    max-height: 70vh;
+  }
+
+  .panel-main {
+    min-height: 60vh;
+  }
+
+  .panel-placement {
+    max-height: 80vh;
+  }
+}
+
+/* -------------------------------------------------------------
+   6. TOUCH DEVICE HELPERS
+   Make tap targets comfortable regardless of viewport.
+   ------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 40px;
+  }
+
+  .btn-icon {
+    width: 40px;
+    min-width: 40px;
+  }
+
+  .input-select,
+  .input-number,
+  .input-text,
+  .input-email,
+  .input-date,
+  .input-textarea,
+  .field-item-input,
+  .field-item-textarea,
+  .field-item-select {
+    min-height: 40px;
+    font-size: 15px; /* prevent iOS zoom on focus */
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  .field-option {
+    padding: 6px 0;
+  }
+}
+
+/* -------------------------------------------------------------
+   7. HIGH-DPI / PRINT SAFETY
+   Screen-only helpers remain; print falls back to plain.
+   ------------------------------------------------------------- */
+@media print {
+  .app-header,
+  .canvas-toolbar,
+  .status-bar,
+  .panel-left,
+  .panel-placement,
+  .modal {
+    display: none !important;
+  }
+
+  .canvas-stage {
+    padding: 0;
+    background: #fff;
+  }
+
+  .preview-canvas {
+    box-shadow: none;
+  }
+}
