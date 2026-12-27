@@ -1,40 +1,35 @@
 {
   "_notes": [
-    "Caste Certificate — Government of Assam. v4.",
+    "Caste Certificate — Government of Assam. v5.",
     "",
-    "Page 1 (page-1.jpg, 2480x3508): unchanged from v3.",
-    "Page 2 (page-2.jpg, 1447x2048): recalibrated from measured reference.",
+    "Page 1 (page-1.jpg): recalibrated from the supplied dimension and placement report; native image size 1447x2048.",
+    "Page 2 (page-2.jpg): retained from v4 without coordinate changes; native image size 1447x2048.",
     "",
-    "Page 2 coordinate method:",
-    "  The measured values are dotted-line Y positions.",
-    "  With baseline='bottom' and fontSize=44, lineHeight=1.25, the text",
-    "  baseline lands at (rect.y + rect.h - fontSize * 0.5). So:",
-    "    rect.y = dottedY - 0.0113",
-    "  All nine page 2 fields use this offset. Rect height = 0.022 as specified.",
+    "Page 1 measurement method:",
+    "  Report Y values are dotted-line positions, not rectangle-top positions.",
+    "  Target text baseline is 8px above the dotted line.",
+    "  With rect height 0.022, fontSize 44, lineHeight 1.25, and renderer bottom-baseline formula:",
+    "    baselinePx = rectY*2048 + rectHeightPx - 22",
+    "    rectY = dottedY - ((8 + 0.022*2048 - 22) / 2048)",
+    "  The resulting normalized rect Y offset is approximately 0.015164.",
+    "  Page 1 writing-field height is 0.022; baseline is bottom; lineHeight is explicitly 1.25.",
     "",
-    "Page 2 fields updated:",
-    "  subdivision   dottedY 0.0854 -> rect.y 0.0741",
-    "  circle_office dottedY 0.1118 -> rect.y 0.1005",
-    "  mouza         dottedY 0.1382 -> rect.y 0.1269",
-    "  village       dottedY 0.1650 -> rect.y 0.1537",
-    "  police        dottedY 0.1914 -> rect.y 0.1801",
-    "  post_office   dottedY 0.2178 -> rect.y 0.2065",
-    "  pin_code      dottedY 0.2441 -> rect.y 0.2328",
-    "  date          dottedY 0.7734 -> rect.y 0.7621",
-    "  place         dottedY 0.8105 -> rect.y 0.7992",
+    "Applicant name:",
+    "  applicant_name is row 1: x 0.632, width 0.248, dottedY 0.3657.",
+    "  applicant_name_line2 is optional row 2: x 0.456, width 0.424, dottedY 0.4028.",
+    "  applicant_name retains its existing ID for the signature link. The continuation row is separate.",
     "",
-    "Common X for 7 address fields: 0.453, width 0.422.",
-    "Date/Place X: 0.156, width 0.190.",
-    "",
-    "Unchanged from v3: declaration checkbox, signature field, all page 1 fields."
+    "Remaining Page 1 dotted Y measurements are taken directly from the supplied report.",
+    "Application For and Applicant Title choice overlays retained unchanged because the report gives no replacement tick-box coordinates.",
+    "All Page 2 field rectangles, declaration checkbox and signature settings are preserved from v4."
   ],
   "id": "caste",
   "name": "Caste Certificate",
-  "version": 4,
+  "version": 5,
   "pages": [
     {
-      "width": 2480,
-      "height": 3508,
+      "width": 1447,
+      "height": 2048,
       "image": "page-1.jpg"
     },
     {
@@ -202,10 +197,10 @@
       "page": 0,
       "required": true,
       "rect": [
-        0.47,
-        0.339,
-        0.41,
-        0.036
+        0.632,
+        0.350536,
+        0.248,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -218,7 +213,34 @@
       "multiline": false,
       "maxLength": 80,
       "placeholder": "Full name as per documents",
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "applicant_name_line2",
+      "label": "Applicant's Name (Continuation)",
+      "type": "text",
+      "page": 0,
+      "required": false,
+      "rect": [
+        0.456,
+        0.387636,
+        0.424,
+        0.022
+      ],
+      "fontSize": 44,
+      "minFontSize": 22,
+      "maxFontSize": 80,
+      "fontFamily": "Kalam",
+      "fontWeight": 400,
+      "textColor": "#1b2a4a",
+      "textAlign": "left",
+      "baseline": "bottom",
+      "multiline": false,
+      "maxLength": 60,
+      "placeholder": "Optional continuation of applicant name",
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "mobile_no",
@@ -227,10 +249,10 @@
       "page": 0,
       "required": true,
       "rect": [
-        0.47,
-        0.376,
-        0.41,
-        0.036
+        0.463,
+        0.410136,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -243,7 +265,8 @@
       "multiline": false,
       "maxLength": 15,
       "placeholder": "10-digit mobile number",
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "date_of_birth",
@@ -252,10 +275,10 @@
       "page": 0,
       "required": true,
       "rect": [
-        0.47,
-        0.413,
-        0.41,
-        0.036
+        0.463,
+        0.453136,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -268,7 +291,8 @@
       "multiline": false,
       "maxLength": 12,
       "placeholder": "DD/MM/YYYY",
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "caste_tribe_community",
@@ -277,10 +301,10 @@
       "page": 0,
       "required": true,
       "rect": [
-        0.47,
-        0.487,
-        0.41,
-        0.036
+        0.463,
+        0.512136,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -292,7 +316,8 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "sub_category",
@@ -301,10 +326,10 @@
       "page": 0,
       "required": false,
       "rect": [
-        0.47,
-        0.524,
-        0.41,
-        0.036
+        0.463,
+        0.539036,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -316,7 +341,8 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "father_name",
@@ -325,10 +351,10 @@
       "page": 0,
       "required": true,
       "rect": [
-        0.47,
-        0.561,
-        0.41,
-        0.036
+        0.463,
+        0.581536,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -340,7 +366,8 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "mother_name",
@@ -349,10 +376,10 @@
       "page": 0,
       "required": true,
       "rect": [
-        0.47,
-        0.598,
-        0.41,
-        0.036
+        0.463,
+        0.624436,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -364,7 +391,8 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "epic_no",
@@ -373,10 +401,10 @@
       "page": 0,
       "required": false,
       "rect": [
-        0.47,
-        0.635,
-        0.41,
-        0.036
+        0.463,
+        0.667436,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -388,7 +416,8 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 15,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "email",
@@ -397,10 +426,10 @@
       "page": 0,
       "required": false,
       "rect": [
-        0.47,
-        0.672,
-        0.41,
-        0.036
+        0.463,
+        0.710436,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -412,7 +441,8 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "address_line_1",
@@ -421,10 +451,10 @@
       "page": 0,
       "required": false,
       "rect": [
-        0.47,
-        0.746,
-        0.41,
-        0.036
+        0.463,
+        0.795836,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -436,7 +466,8 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "address_line_2",
@@ -445,10 +476,10 @@
       "page": 0,
       "required": false,
       "rect": [
-        0.47,
-        0.783,
-        0.41,
-        0.036
+        0.463,
+        0.838836,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -460,7 +491,8 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 80,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "state",
@@ -469,10 +501,10 @@
       "page": 0,
       "required": true,
       "rect": [
-        0.47,
-        0.82,
-        0.41,
-        0.036
+        0.463,
+        0.881836,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -485,7 +517,8 @@
       "multiline": false,
       "maxLength": 40,
       "defaultValue": "Assam",
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "district",
@@ -494,10 +527,10 @@
       "page": 0,
       "required": true,
       "rect": [
-        0.47,
-        0.857,
-        0.41,
-        0.036
+        0.463,
+        0.908636,
+        0.417,
+        0.022
       ],
       "fontSize": 44,
       "minFontSize": 22,
@@ -509,7 +542,8 @@
       "baseline": "bottom",
       "multiline": false,
       "maxLength": 40,
-      "visible": true
+      "visible": true,
+      "lineHeight": 1.25
     },
     {
       "id": "subdivision",
