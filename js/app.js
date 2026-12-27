@@ -68,7 +68,14 @@
   }
 
   function saveAllottedCertificates() {
-    localStorage.setItem(CERTIFICATE_STORAGE_KEY, JSON.stringify(CERTIFICATES.map((cert) => cert.id)));
+    try {
+      localStorage.setItem(CERTIFICATE_STORAGE_KEY, JSON.stringify(CERTIFICATES.map((cert) => cert.id)));
+      return true;
+    } catch (error) {
+      console.error('Could not save certificate allotments in this browser.', error);
+      setText('certificate-management-status', 'Browser storage is blocked/full. Allow site storage, then try again.');
+      return false;
+    }
   }
 
   function renderAdminCertificateManagement() {
@@ -98,7 +105,7 @@
         const cert = REPOSITORY_CERTIFICATES.find((item) => item.id === button.dataset.allotCert);
         if (!cert || CERTIFICATES.some((item) => item.id === cert.id)) return;
         CERTIFICATES = [...CERTIFICATES, cert];
-        saveAllottedCertificates();
+        if (!saveAllottedCertificates()) { CERTIFICATES = CERTIFICATES.filter((item) => item.id !== cert.id); return; }
         renderLibrary();
         renderAdminCertificateManagement();
         setText('certificate-management-status', cert.title + ' allotted successfully.');
@@ -109,8 +116,9 @@
       button.addEventListener('click', () => {
         const cert = CERTIFICATES.find((item) => item.id === button.dataset.removeCert);
         if (!cert || !confirm('Remove ' + cert.title + ' from the software? Its repository files will remain unchanged.')) return;
+        const previousCertificates = CERTIFICATES;
         CERTIFICATES = CERTIFICATES.filter((item) => item.id !== cert.id);
-        saveAllottedCertificates();
+        if (!saveAllottedCertificates()) { CERTIFICATES = previousCertificates; return; }
         renderLibrary();
         renderAdminCertificateManagement();
         setText('certificate-management-status', cert.title + ' removed from the software. Repository copy is unchanged.');
@@ -146,7 +154,7 @@
     currentSignatureField: null,
     signaturePadDirty: false,
     signatureUploadData: null,
-    fontFamily: 'Arial, sans-serif',
+    fontFamily: 'Kalam, cursive',
     fontWeight: '400'
   };
 
@@ -181,6 +189,7 @@
   el('certificate-font')?.addEventListener('change', () => {
     state.fontFamily = el('certificate-font').value;
     saveFontPreferences();
+    if (document.fonts?.load) document.fonts.load(`400 20px ${state.fontFamily}`).then(() => { if (state.certificate) drawPreview(); });
     if (state.certificate) drawPreview();
   });
   el('certificate-font-weight')?.addEventListener('change', () => {
@@ -196,6 +205,7 @@
     if (state.certificate) drawPreview();
   });
   applyFontPreferences();
+  if (document.fonts?.ready) document.fonts.ready.then(() => { if (state.certificate) drawPreview(); });
 
   const canvas = el('preview-canvas');
   const ctx = canvas.getContext('2d');
@@ -395,7 +405,7 @@
   }
 
   function renderFields() {
-    const fields = state.config.fields.filter((field) => field.type !== 'derived');
+    const fields = state.config.fields.filter((field) => field.type !== 'derived' && field.page === state.page);
     const sections = [...new Set(fields.map((field) => field.section || 'Applicant Details'))];
 
     el('fields-form').innerHTML = sections.map((section) => {
@@ -825,6 +835,7 @@
       button.addEventListener('click', () => {
         state.page = Number(button.dataset.page);
         renderPageTabs();
+        renderFields();
         drawPreview();
       });
     });
