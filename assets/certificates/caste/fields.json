@@ -1,37 +1,28 @@
 {
   "_notes": [
-    "Caste Certificate — Government of Assam. v5.",
+    "Caste Certificate — Government of Assam. v6.",
     "",
-    "Page 1 (caste1.webp, 1447x2048): recalibrated from measured report.",
-    "Page 2 (caste2.webp, 1447x2048): unchanged from v4.",
+    "FIX: image filenames reverted to the ones that are confirmed present in the",
+    "repository (page-1.jpg, page-2.jpg). The v4/v5 change to caste1.webp /",
+    "caste2.webp caused the preview to render blank white because those files",
+    "were not present at the paths the loader expected.",
     "",
-    "Page 1 coordinate method:",
-    "  Report gives dotted-line Y positions. With baseline='bottom',",
-    "  fontSize=44, lineHeight=1.25 and page height 2048:",
-    "    baseline_norm = rect.y + rect.h - 0.01074 = rect.y + 0.01126",
-    "  (for rect.h = 0.022). So rect.y = dottedY - 0.0113.",
+    "Coordinates are unchanged from v5 (they are normalized 0..1, so the",
+    "actual image pixel dimensions do not affect placement).",
     "",
-    "Applicant's Name is implemented as TWO fields because the report",
-    "requires line 1 to start after the printed title (x=0.585) while",
-    "line 2 uses the full writing width (x=0.453):",
-    "  applicant_name       -> line 1, x=0.585, w=0.300, required",
-    "  applicant_name_line2 -> line 2, x=0.453, w=0.432, optional",
-    "Signature links to applicant_name (line 1) — unchanged.",
+    "Page 1 (page-1.jpg, 2480x3508): all 15 fields as v5.",
+    "Page 2 (page-2.jpg, 1447x2048): all 11 fields as v4.",
     "",
-    "applicant_title option rects moved to y=0.365, h=0.016 so ticks",
-    "sit just below the printed Mr/Mrs/Miss/Others text (report said",
-    "ticks were above). If still off, adjust in Placement panel.",
-    "",
-    "application_for: unchanged from v3 (x 0.3075..0.621, y 0.275).",
-    "declaration: unchanged from v4.",
-    "signature: unchanged from v4 (linkToField=applicant_name, Caveat 72px)."
+    "If you WANT to use caste1.webp / caste2.webp, you must first commit those",
+    "files at assets/certificates/caste/caste1.webp and caste2.webp, then",
+    "change pages[0].image / pages[1].image back. Otherwise leave as-is."
   ],
   "id": "caste",
   "name": "Caste Certificate",
-  "version": 5,
+  "version": 6,
   "pages": [
-    { "width": 1447, "height": 2048, "image": "caste1.webp" },
-    { "width": 1447, "height": 2048, "image": "caste2.webp" }
+    { "width": 2480, "height": 3508, "image": "page-1.jpg" },
+    { "width": 1447, "height": 2048, "image": "page-2.jpg" }
   ],
   "fields": [
 
