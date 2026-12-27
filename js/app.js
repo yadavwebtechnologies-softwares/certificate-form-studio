@@ -154,7 +154,7 @@
     currentSignatureField: null,
     signaturePadDirty: false,
     signatureUploadData: null,
-    fontFamily: 'Kalam, cursive',
+    fontFamily: 'Caveat, cursive',
     fontWeight: '400'
   };
 
@@ -462,6 +462,7 @@
       const update = () => updateValue(input.dataset.field, input.type === 'checkbox' ? input.checked : input.value);
       input.addEventListener('input', update);
       input.addEventListener('change', update);
+      input.addEventListener('compositionend', update);
     });
 
     el('fields-form').querySelectorAll('input[type="radio"]').forEach((input) => {
@@ -639,7 +640,7 @@
     const h = rect[3] * height;
     if (w <= 2 || h <= 2) return;
 
-    const fontStack = state.fontFamily || field.fontFamily || window.APP_CONFIG?.handwritingFont || '"Comic Sans MS", cursive';
+    const fontStack = state.fontFamily || field.fontFamily || window.APP_CONFIG?.handwritingFont || 'Caveat, cursive';
     const fontWeight = state.fontWeight || '400';
     const configuredSize = Number(field.fontSize);
     const minimumSize = Math.max(8, Number(field.minFontSize) || MIN_FONT_SIZE);
@@ -662,7 +663,7 @@
       (multiline && lines.length > maxLines)
     )) {
       fontSize = Math.max(minimumSize, fontSize - 0.5);
-      lines = multiline ? wrapLines(context, text, innerWidth, fontStack, fontSize) : [String(text)];
+      lines = multiline ? wrapLines(context, text, innerWidth, fontStack, fontSize, fontWeight) : [String(text)];
       lineHeight = fontSize * lineHeightRatio;
       maxLines = multiline ? Math.max(1, Math.floor((h * 0.92) / lineHeight)) : 1;
     }
@@ -726,7 +727,7 @@
 
   function wrapLines(context, text, maxWidth, fontStack, size, weight = '400') {
     context.save();
-    context.font = `${size}px ${fontStack}`;
+    context.font = `${weight} ${size}px ${fontStack}`;
     const paragraphs = String(text).split(/\r?\n/);
     const lines = [];
 
@@ -1016,6 +1017,15 @@
         `).join('')}
       </div>
       ${isTextField ? `
+        <div class="position-inputs alignment-control-row">
+          <label>Text alignment
+            <select data-text-align>
+              <option value="left" ${(!field.textAlign || field.textAlign === 'left') ? 'selected' : ''}>Left</option>
+              <option value="center" ${field.textAlign === 'center' ? 'selected' : ''}>Center</option>
+              <option value="right" ${field.textAlign === 'right' ? 'selected' : ''}>Right</option>
+            </select>
+          </label>
+        </div>
         <div class="position-inputs baseline-control-row">
           <label>Text baseline (% of field box)
             <input type="number" min="8" max="96" step="1" data-baseline value="${Math.round(baselineValue * 100)}">
@@ -1033,6 +1043,14 @@
         setTargetRect(target, next[0], next[1], next[2], next[3]);
         drawPreview();
       });
+    });
+
+    const alignmentInput = panel.querySelector('[data-text-align]');
+    if (alignmentInput) alignmentInput.addEventListener('change', () => {
+      const selectedField = getSelectedField();
+      if (!selectedField) return;
+      selectedField.textAlign = alignmentInput.value;
+      drawPreview();
     });
 
     const baselineInput = panel.querySelector('[data-baseline]');
@@ -1059,6 +1077,7 @@
         if (position.rect) field.rect = position.rect;
         if (position.anchors) field.anchors = position.anchors;
         if (isFiniteNumber(position.baseline)) field.baseline = position.baseline;
+        if (['left', 'center', 'right'].includes(position.textAlign)) field.textAlign = position.textAlign;
       });
     } catch (error) {
       console.warn('Saved layout could not be loaded.', error);
@@ -1072,6 +1091,7 @@
       if (field.rect) item.rect = field.rect;
       if (field.anchors) item.anchors = field.anchors;
       if (isFiniteNumber(field.baseline)) item.baseline = field.baseline;
+      if (['left', 'center', 'right'].includes(field.textAlign)) item.textAlign = field.textAlign;
       if (Object.keys(item).length) output[field.id] = item;
     });
     return output;
