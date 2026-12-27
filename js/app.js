@@ -162,7 +162,7 @@
   function loadFontPreferences() {
     try {
       const saved = JSON.parse(localStorage.getItem(FONT_PREFS_KEY) || '{}');
-      if (typeof saved.family === 'string') state.fontFamily = saved.family;
+      if (typeof saved.family === 'string') state.fontFamily = saved.family === 'Kalam, cursive' ? 'Caveat, cursive' : saved.family;
       if (/^(100|200|300|400|500|600|700|800|900)$/.test(String(saved.weight))) state.fontWeight = String(saved.weight);
     } catch (error) {
       console.warn('Font preferences could not be loaded.', error);
